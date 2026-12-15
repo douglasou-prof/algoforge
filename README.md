@@ -18,7 +18,7 @@ O parecer e a especificação estão concluídos. O MVP está em construção:
 | F3 | Modo caça aos bugs | protótipo funcional com 4 defeitos |
 | F4 | Persistência local, ficha do estudante e painel do professor | protótipo funcional (modo local, por fichas JSON) |
 | F4.1 | Modo turma online com código e PIN | protótipo funcional (API em funções da Vercel + Blob privado) |
-| F5 | Acessibilidade, SCORM e publicação | publicação concluída; acessibilidade e SCORM pendentes |
+| F5 | Acessibilidade, SCORM e publicação | publicado em produção (Vercel); acessibilidade e SCORM pendentes |
 
 ## Como rodar
 
@@ -35,6 +35,12 @@ O interpretador também roda pela linha de comando:
 ```bash
 pnpm run:alg examples/soma.alg n=5
 ```
+
+## Modo turma em produção
+
+Em produção, o modo turma só liga quando existem duas variáveis de ambiente no projeto da Vercel: `BLOB_READ_WRITE_TOKEN`, criada automaticamente ao conectar um Blob store privado (`algoforge-turmas`, região gru1), e `ALGOFORGE_SECRET`, uma string aleatória que assina a sessão do professor. Sem elas, `GET /api/status` responde `{"modo":"indisponivel"}` e a interface mostra o modo offline por fichas JSON.
+
+As funções da API são módulos ES (o pacote usa `"type": "module"`), então os imports relativos em `apps/web/api` precisam da extensão `.js`, mesmo que o arquivo-fonte seja `.ts`. O `GET /api/ping` é uma função mínima, sem imports, para conferir se o runtime da Vercel está respondendo.
 
 ## O que já funciona
 
