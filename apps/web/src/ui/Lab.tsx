@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { programaSoma } from "../content/desafio01";
 import { run } from "../lib/interpreter";
 import type { InputValue, RunResult } from "../lib/interpreter/types";
 import { passoEm } from "../lib/trace";
 import { CodeView } from "./CodeView";
+import { EditorCodigo, type EditorCodigoRef } from "./EditorCodigo";
+import { PaletaBlocos } from "./PaletaBlocos";
 import { Player } from "./Player";
 import { useProgresso } from "./progresso-contexto";
 import { usePlayer } from "./usePlayer";
@@ -23,6 +25,7 @@ function lerEntradas(texto: string): Record<string, InputValue> {
 export function Lab() {
   const { atualizar } = useProgresso();
   const [codigo, setCodigo] = useState(programaSoma);
+  const editorRef = useRef<EditorCodigoRef>(null);
   const [entradas, setEntradas] = useState("n = 5");
   const [resultado, setResultado] = useState<RunResult | null>(null);
   const [verCodigo, setVerCodigo] = useState(false);
@@ -53,15 +56,15 @@ export function Lab() {
           naquele momento. Erros de sintaxe e de execução aparecem com a linha exata.
         </p>
         <div className="lab__editor">
-          <label htmlFor="codigo">Programa</label>
-          <textarea
+          <EditorCodigo
             id="codigo"
-            value={codigo}
-            spellCheck={false}
-            rows={16}
-            onChange={(evento) => setCodigo(evento.target.value)}
+            rotulo="Programa"
+            valor={codigo}
+            onChange={setCodigo}
+            descricao="Tab indenta com dois espaços"
+            ref={editorRef}
+            apoio={<PaletaBlocos onInserir={(texto) => editorRef.current?.inserir(texto)} />}
           />
-          <p className="contador">{codigo.replace(/\n$/, "").split("\n").length} linhas</p>
         </div>
         <div className="lab__barra">
           <label htmlFor="entradas">Entradas (nome = valor, separadas por vírgula)</label>

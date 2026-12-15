@@ -1,3 +1,6 @@
+import { destacar } from "../lib/highlight";
+import { TrechosDestacados } from "./EditorCodigo";
+
 interface CodeViewProps {
   codigo: string;
   linhaAtual?: number;
@@ -33,7 +36,7 @@ export function CodeView({
               <span className="codeview__numero" aria-hidden="true">
                 {numero}
               </span>
-              <span className="codeview__texto">{linha === "" ? " " : linha}</span>
+              <span className="codeview__texto">{linha === "" ? " " : <TrechosDestacados trechos={destacar(linha)} />}</span>
             </>
           );
           if (onSelecionarLinha) {

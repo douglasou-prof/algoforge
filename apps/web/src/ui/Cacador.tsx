@@ -5,6 +5,7 @@ import type { RunResult } from "../lib/interpreter/types";
 import { registroBugInicial, type RegistroBug } from "../lib/progresso";
 import { normalizarSaida, passoEm } from "../lib/trace";
 import { CodeView } from "./CodeView";
+import { EditorCodigo } from "./EditorCodigo";
 import { Player } from "./Player";
 import { useProgresso } from "./progresso-contexto";
 import { usePlayer } from "./usePlayer";
@@ -290,17 +291,15 @@ function BugPanel({ bug, numero, total, onProximo }: BugPanelProps) {
           <>
             <div className="lab__editor">
               <label htmlFor={`correcao-${bug.id}`}>Programa corrigido</label>
-              <textarea
+              <EditorCodigo
                 id={`correcao-${bug.id}`}
-                value={correcao}
-                spellCheck={false}
-                rows={16}
-                onChange={(evento) => {
-                  setCorrecao(evento.target.value);
+                rotulo="Programa corrigido"
+                valor={correcao}
+                onChange={(novo) => {
+                  setCorrecao(novo);
                   setResultados(null);
                 }}
               />
-              <p className="contador">{correcao.replace(/\n$/, "").split("\n").length} linhas</p>
             </div>
 
             <div className="previsao__acoes">

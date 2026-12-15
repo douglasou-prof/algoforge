@@ -327,7 +327,7 @@ describe("atualização automática do painel", () => {
     await dispararCiclo();
 
     expect(screen.getByRole("rowheader", { name: "Ana" })).toBeInTheDocument();
-    expect(screen.getByText(/Sem conexão com o servidor \(Serviço fora do ar\.\)/)).toBeInTheDocument();
+    expect(await screen.findByText(/Sem conexão com o servidor \(Serviço fora do ar\.\)/)).toBeInTheDocument();
     expect(screen.getByText(/tentando de novo/)).toBeInTheDocument();
   });
 
