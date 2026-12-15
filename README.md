@@ -2,6 +2,10 @@
 
 Fábrica de lógica e depuração: um objeto virtual de aprendizagem para o 1º ano dos cursos técnicos integrados em Informática. O estudante prevê o resultado de um algoritmo, executa o programa e acompanha, passo a passo, o valor de cada variável.
 
+**Site publicado:** https://algoforge-six.vercel.app
+
+**Repositório:** https://github.com/douglasou-prof/algoforge (privado)
+
 ## Estado do projeto
 
 O parecer e a especificação estão concluídos. O MVP está em construção:
@@ -13,7 +17,7 @@ O parecer e a especificação estão concluídos. O MVP está em construção:
 | F2 | Interface do desafio com tabela de predição e passo a passo | protótipo funcional |
 | F3 | Modo caça aos bugs | planejada |
 | F4 | Painel do professor e persistência | planejada |
-| F5 | Acessibilidade, SCORM e publicação | planejada |
+| F5 | Acessibilidade, SCORM e publicação | publicação concluída; acessibilidade e SCORM pendentes |
 
 ## Como rodar
 

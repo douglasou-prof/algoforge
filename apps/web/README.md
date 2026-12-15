@@ -2,6 +2,8 @@
 
 Aplicação web do AlgoForge. O pacote reúne o interpretador de pseudocódigo com geração de trace, a interface de predição do desafio e o laboratório livre.
 
+Versão publicada: https://algoforge-six.vercel.app
+
 ## Comandos
 
 ```bash
