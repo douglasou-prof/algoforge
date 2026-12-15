@@ -1,0 +1,443 @@
+{
+  "events": [
+    {
+      "tipo": "passo",
+      "indice": 0,
+      "linha": 8,
+      "coluna": 3,
+      "variaveis": {
+        "n": {
+          "tipo": "inteiro",
+          "valor": 5
+        },
+        "i": {
+          "tipo": "indefinido",
+          "valor": null
+        },
+        "soma": {
+          "tipo": "indefinido",
+          "valor": null
+        }
+      }
+    },
+    {
+      "tipo": "passo",
+      "indice": 1,
+      "linha": 9,
+      "coluna": 3,
+      "variaveis": {
+        "n": {
+          "tipo": "inteiro",
+          "valor": 5
+        },
+        "i": {
+          "tipo": "inteiro",
+          "valor": 1
+        },
+        "soma": {
+          "tipo": "indefinido",
+          "valor": null
+        }
+      }
+    },
+    {
+      "tipo": "passo",
+      "indice": 2,
+      "linha": 10,
+      "coluna": 3,
+      "variaveis": {
+        "n": {
+          "tipo": "inteiro",
+          "valor": 5
+        },
+        "i": {
+          "tipo": "inteiro",
+          "valor": 1
+        },
+        "soma": {
+          "tipo": "inteiro",
+          "valor": 0
+        }
+      }
+    },
+    {
+      "tipo": "passo",
+      "indice": 3,
+      "linha": 11,
+      "coluna": 3,
+      "variaveis": {
+        "n": {
+          "tipo": "inteiro",
+          "valor": 5
+        },
+        "i": {
+          "tipo": "inteiro",
+          "valor": 1
+        },
+        "soma": {
+          "tipo": "inteiro",
+          "valor": 0
+        }
+      },
+      "condicao": {
+        "expressao": "(i <= n)",
+        "valor": true
+      }
+    },
+    {
+      "tipo": "passo",
+      "indice": 4,
+      "linha": 12,
+      "coluna": 5,
+      "variaveis": {
+        "n": {
+          "tipo": "inteiro",
+          "valor": 5
+        },
+        "i": {
+          "tipo": "inteiro",
+          "valor": 1
+        },
+        "soma": {
+          "tipo": "inteiro",
+          "valor": 1
+        }
+      }
+    },
+    {
+      "tipo": "passo",
+      "indice": 5,
+      "linha": 13,
+      "coluna": 5,
+      "variaveis": {
+        "n": {
+          "tipo": "inteiro",
+          "valor": 5
+        },
+        "i": {
+          "tipo": "inteiro",
+          "valor": 2
+        },
+        "soma": {
+          "tipo": "inteiro",
+          "valor": 1
+        }
+      }
+    },
+    {
+      "tipo": "passo",
+      "indice": 6,
+      "linha": 11,
+      "coluna": 3,
+      "variaveis": {
+        "n": {
+          "tipo": "inteiro",
+          "valor": 5
+        },
+        "i": {
+          "tipo": "inteiro",
+          "valor": 2
+        },
+        "soma": {
+          "tipo": "inteiro",
+          "valor": 1
+        }
+      },
+      "condicao": {
+        "expressao": "(i <= n)",
+        "valor": true
+      }
+    },
+    {
+      "tipo": "passo",
+      "indice": 7,
+      "linha": 12,
+      "coluna": 5,
+      "variaveis": {
+        "n": {
+          "tipo": "inteiro",
+          "valor": 5
+        },
+        "i": {
+          "tipo": "inteiro",
+          "valor": 2
+        },
+        "soma": {
+          "tipo": "inteiro",
+          "valor": 3
+        }
+      }
+    },
+    {
+      "tipo": "passo",
+      "indice": 8,
+      "linha": 13,
+      "coluna": 5,
+      "variaveis": {
+        "n": {
+          "tipo": "inteiro",
+          "valor": 5
+        },
+        "i": {
+          "tipo": "inteiro",
+          "valor": 3
+        },
+        "soma": {
+          "tipo": "inteiro",
+          "valor": 3
+        }
+      }
+    },
+    {
+      "tipo": "passo",
+      "indice": 9,
+      "linha": 11,
+      "coluna": 3,
+      "variaveis": {
+        "n": {
+          "tipo": "inteiro",
+          "valor": 5
+        },
+        "i": {
+          "tipo": "inteiro",
+          "valor": 3
+        },
+        "soma": {
+          "tipo": "inteiro",
+          "valor": 3
+        }
+      },
+      "condicao": {
+        "expressao": "(i <= n)",
+        "valor": true
+      }
+    },
+    {
+      "tipo": "passo",
+      "indice": 10,
+      "linha": 12,
+      "coluna": 5,
+      "variaveis": {
+        "n": {
+          "tipo": "inteiro",
+          "valor": 5
+        },
+        "i": {
+          "tipo": "inteiro",
+          "valor": 3
+        },
+        "soma": {
+          "tipo": "inteiro",
+          "valor": 6
+        }
+      }
+    },
+    {
+      "tipo": "passo",
+      "indice": 11,
+      "linha": 13,
+      "coluna": 5,
+      "variaveis": {
+        "n": {
+          "tipo": "inteiro",
+          "valor": 5
+        },
+        "i": {
+          "tipo": "inteiro",
+          "valor": 4
+        },
+        "soma": {
+          "tipo": "inteiro",
+          "valor": 6
+        }
+      }
+    },
+    {
+      "tipo": "passo",
+      "indice": 12,
+      "linha": 11,
+      "coluna": 3,
+      "variaveis": {
+        "n": {
+          "tipo": "inteiro",
+          "valor": 5
+        },
+        "i": {
+          "tipo": "inteiro",
+          "valor": 4
+        },
+        "soma": {
+          "tipo": "inteiro",
+          "valor": 6
+        }
+      },
+      "condicao": {
+        "expressao": "(i <= n)",
+        "valor": true
+      }
+    },
+    {
+      "tipo": "passo",
+      "indice": 13,
+      "linha": 12,
+      "coluna": 5,
+      "variaveis": {
+        "n": {
+          "tipo": "inteiro",
+          "valor": 5
+        },
+        "i": {
+          "tipo": "inteiro",
+          "valor": 4
+        },
+        "soma": {
+          "tipo": "inteiro",
+          "valor": 10
+        }
+      }
+    },
+    {
+      "tipo": "passo",
+      "indice": 14,
+      "linha": 13,
+      "coluna": 5,
+      "variaveis": {
+        "n": {
+          "tipo": "inteiro",
+          "valor": 5
+        },
+        "i": {
+          "tipo": "inteiro",
+          "valor": 5
+        },
+        "soma": {
+          "tipo": "inteiro",
+          "valor": 10
+        }
+      }
+    },
+    {
+      "tipo": "passo",
+      "indice": 15,
+      "linha": 11,
+      "coluna": 3,
+      "variaveis": {
+        "n": {
+          "tipo": "inteiro",
+          "valor": 5
+        },
+        "i": {
+          "tipo": "inteiro",
+          "valor": 5
+        },
+        "soma": {
+          "tipo": "inteiro",
+          "valor": 10
+        }
+      },
+      "condicao": {
+        "expressao": "(i <= n)",
+        "valor": true
+      }
+    },
+    {
+      "tipo": "passo",
+      "indice": 16,
+      "linha": 12,
+      "coluna": 5,
+      "variaveis": {
+        "n": {
+          "tipo": "inteiro",
+          "valor": 5
+        },
+        "i": {
+          "tipo": "inteiro",
+          "valor": 5
+        },
+        "soma": {
+          "tipo": "inteiro",
+          "valor": 15
+        }
+      }
+    },
+    {
+      "tipo": "passo",
+      "indice": 17,
+      "linha": 13,
+      "coluna": 5,
+      "variaveis": {
+        "n": {
+          "tipo": "inteiro",
+          "valor": 5
+        },
+        "i": {
+          "tipo": "inteiro",
+          "valor": 6
+        },
+        "soma": {
+          "tipo": "inteiro",
+          "valor": 15
+        }
+      }
+    },
+    {
+      "tipo": "passo",
+      "indice": 18,
+      "linha": 11,
+      "coluna": 3,
+      "variaveis": {
+        "n": {
+          "tipo": "inteiro",
+          "valor": 5
+        },
+        "i": {
+          "tipo": "inteiro",
+          "valor": 6
+        },
+        "soma": {
+          "tipo": "inteiro",
+          "valor": 15
+        }
+      },
+      "condicao": {
+        "expressao": "(i <= n)",
+        "valor": false
+      }
+    },
+    {
+      "tipo": "saida",
+      "indice": 19,
+      "linha": 15,
+      "valor": "15"
+    },
+    {
+      "tipo": "passo",
+      "indice": 20,
+      "linha": 15,
+      "coluna": 3,
+      "variaveis": {
+        "n": {
+          "tipo": "inteiro",
+          "valor": 5
+        },
+        "i": {
+          "tipo": "inteiro",
+          "valor": 6
+        },
+        "soma": {
+          "tipo": "inteiro",
+          "valor": 15
+        }
+      }
+    },
+    {
+      "tipo": "fim",
+      "indice": 21,
+      "motivo": "ok"
+    }
+  ],
+  "output": [
+    "15"
+  ],
+  "status": "ok"
+}

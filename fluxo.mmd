@@ -1,0 +1,21 @@
+stateDiagram-v2
+    state "Apresentação" as Apresentacao
+    state "Representação" as Representacao
+    state "Predição" as Predicao
+    state "Execução" as Execucao
+    state "Conferência" as Conferencia
+    state "Depuração" as Depuracao
+    state "Explicação" as Explicacao
+    state "Transferência" as Transferencia
+    state "Concluído" as Concluido
+    [*] --> Apresentacao
+    Apresentacao --> Representacao : iniciar
+    Representacao --> Predicao : programa pronto
+    Predicao --> Execucao : conferir passo
+    Execucao --> Conferencia
+    Conferencia --> Explicacao : confere
+    Conferencia --> Depuracao : diverge
+    Depuracao --> Predicao : corrigir
+    Explicacao --> Transferencia : explicou
+    Transferencia --> Concluido
+    Concluido --> [*]

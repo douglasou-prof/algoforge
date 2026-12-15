@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "loop-soma-1",
+  "titulo": "Soma de 1 a N",
+  "modulo": "representar",
+  "objetivos": ["OA2", "OA3", "OA4"],
+  "enunciado": "Escreva um algoritmo que leia um número inteiro N e mostre a soma de todos os números de 1 até N. Use um laço enquanto e uma variável acumuladora.",
+  "contexto": "Um placar de jogo soma pontos a cada rodada. O total precisa ser calculado sem depender de uma fórmula pronta.",
+  "modo": "construir",
+  "dificuldade": "intermediario",
+  "tempoEstimadoMin": 15,
+  "esqueleto": "algoritmo soma\nvar\n  n: inteiro\n  i: inteiro\n  soma: inteiro\ninicio\n  leia(n)\n  i <- 1\n  soma <- {{COMPLETAR}}\n  enquanto i <= n faca\n    soma <- soma + i\n    i <- i + 1\n  fimenquanto\n  escreva(soma)\nfim",
+  "testes": [
+    {
+      "id": "t1",
+      "visivel": true,
+      "descricao": "Caso base do enunciado",
+      "entrada": { "n": 5 },
+      "saidaEsperada": 15
+    },
+    {
+      "id": "t2",
+      "visivel": true,
+      "descricao": "N igual a 1",
+      "entrada": { "n": 1 },
+      "saidaEsperada": 1
+    },
+    {
+      "id": "t3",
+      "visivel": false,
+      "descricao": "Caso-limite com N igual a zero",
+      "entrada": { "n": 0 },
+      "saidaEsperada": 0
+    }
+  ],
+  "dicas": [
+    {
+      "nivel": 1,
+      "texto": "O acumulador precisa começar em um valor que não altere a soma."
+    },
+    {
+      "nivel": 2,
+      "texto": "Pense no elemento neutro da adição: qual valor somado a qualquer número mantém o resultado?"
+    },
+    {
+      "nivel": 3,
+      "texto": "Na linha 6, atribua 0 à variável soma antes de entrar no laço."
+    }
+  ],
+  "criterios": {
+    "precisaoPredicaoMin": 0.8,
+    "desafiosSemDica": 2,
+    "casosLimiteObrigatorios": 1
+  },
+  "metadados": {
+    "autor": "Equipe AlgoForge",
+    "licenca": "CC BY-NC-SA 4.0",
+    "versao": "0.1.0",
+    "idioma": "pt-BR"
+  }
+}

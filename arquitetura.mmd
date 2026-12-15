@@ -1,0 +1,23 @@
+flowchart LR
+    subgraph Browser["Navegador"]
+        direction TB
+        Editor["Editor de<br/>pseudocódigo"]
+        Painel["Painel de predição<br/>e trace"]
+        UI["Interface<br/>React + TypeScript"]
+        Store["Estado da sessão"]
+        Worker["Web Worker<br/>interpretador"]
+        DB[("IndexedDB<br/>eventos e fila")]
+        Editor --> Store
+        Painel --> Store
+        UI --> Store
+        Store --> Worker
+        Worker --> Store
+        Store --> DB
+    end
+    subgraph Vercel["Vercel"]
+        direction TB
+        API["API Functions<br/>sync e painel"]
+        PG[("Postgres<br/>Neon")]
+        API --> PG
+    end
+    DB -.->|"sincronização"| API

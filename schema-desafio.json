@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://algoforge.dev/schemas/desafio.schema.json",
+  "title": "Desafio AlgoForge",
+  "description": "Unidade de conteudo de um desafio do OVA AlgoForge, versao 1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "titulo",
+    "modulo",
+    "objetivos",
+    "enunciado",
+    "modo",
+    "dificuldade",
+    "tempoEstimadoMin",
+    "testes",
+    "dicas",
+    "metadados"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 80
+    },
+    "modulo": {
+      "enum": ["representar", "depurar", "ordenar"]
+    },
+    "objetivos": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^OA(1[0-3]|[1-9])$"
+      }
+    },
+    "enunciado": {
+      "type": "string",
+      "minLength": 20
+    },
+    "contexto": {
+      "type": "string"
+    },
+    "modo": {
+      "enum": ["construir", "parsons", "depurar", "ordenar"]
+    },
+    "dificuldade": {
+      "enum": ["entrada", "basico", "intermediario", "avancado"]
+    },
+    "tempoEstimadoMin": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 30
+    },
+    "esqueleto": {
+      "type": "string",
+      "description": "Programa parcial com marcador {{COMPLETAR}} para o modo construir."
+    },
+    "programaComBug": {
+      "type": "string"
+    },
+    "bugs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["linha", "categoria", "descricao"],
+        "properties": {
+          "linha": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "categoria": {
+            "enum": [
+              "inicializacao",
+              "atualizacao",
+              "condicao_parada",
+              "comparacao_atribuicao",
+              "indice",
+              "escopo"
+            ]
+          },
+          "descricao": {
+            "type": "string",
+            "minLength": 10
+          },
+          "correcao": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "parsons": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["linhas"],
+      "properties": {
+        "linhas": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "texto", "correta"],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "texto": {
+                "type": "string"
+              },
+              "correta": {
+                "type": "boolean"
+              },
+              "ordem": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "ordenacao": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algoritmo", "vetorInicial"],
+      "properties": {
+        "algoritmo": {
+          "enum": ["bubble", "selection", "insertion"]
+        },
+        "vetorInicial": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 8,
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "testes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "visivel", "entrada", "saidaEsperada"],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "visivel": {
+            "type": "boolean"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "entrada": {
+            "type": "object"
+          },
+          "saidaEsperada": {
+            "type": ["integer", "number", "string", "boolean", "array", "null"]
+          }
+        }
+      }
+    },
+    "dicas": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["nivel", "texto"],
+        "properties": {
+          "nivel": {
+            "enum": [1, 2, 3]
+          },
+          "texto": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      }
+    },
+    "criterios": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "precisaoPredicaoMin": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "desafiosSemDica": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "casosLimiteObrigatorios": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "metadados": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["autor", "licenca", "versao", "idioma"],
+      "properties": {
+        "autor": {
+          "type": "string"
+        },
+        "licenca": {
+          "type": "string"
+        },
+        "versao": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "idioma": {
+          "const": "pt-BR"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "modo": { "const": "construir" } },
+        "required": ["modo"]
+      },
+      "then": {
+        "required": ["esqueleto"]
+      }
+    },
+    {
+      "if": {
+        "properties": { "modo": { "const": "parsons" } },
+        "required": ["modo"]
+      },
+      "then": {
+        "required": ["parsons"]
+      }
+    },
+    {
+      "if": {
+        "properties": { "modo": { "const": "depurar" } },
+        "required": ["modo"]
+      },
+      "then": {
+        "required": ["programaComBug", "bugs"]
+      }
+    },
+    {
+      "if": {
+        "properties": { "modo": { "const": "ordenar" } },
+        "required": ["modo"]
+      },
+      "then": {
+        "required": ["ordenacao"]
+      }
+    }
+  ]
+}
