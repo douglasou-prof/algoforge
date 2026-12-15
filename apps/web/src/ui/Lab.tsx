@@ -6,6 +6,7 @@ import { passoEm } from "../lib/trace";
 import { CodeView } from "./CodeView";
 import { EditorCodigo, type EditorCodigoRef } from "./EditorCodigo";
 import { PaletaBlocos } from "./PaletaBlocos";
+import { MontadorBlocos } from "./MontadorBlocos";
 import { Player } from "./Player";
 import { useProgresso } from "./progresso-contexto";
 import { usePlayer } from "./usePlayer";
@@ -63,7 +64,18 @@ export function Lab() {
             onChange={setCodigo}
             descricao="Tab indenta com dois espaços"
             ref={editorRef}
-            apoio={<PaletaBlocos onInserir={(texto) => editorRef.current?.inserir(texto)} />}
+            apoio={
+              <>
+                <PaletaBlocos onInserir={(texto) => editorRef.current?.inserir(texto)} />
+                <MontadorBlocos
+                  onUsar={(novo) => {
+                    setCodigo(novo);
+                    setResultado(null);
+                    editorRef.current?.focar();
+                  }}
+                />
+              </>
+            }
           />
         </div>
         <div className="lab__barra">

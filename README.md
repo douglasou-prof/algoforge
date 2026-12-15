@@ -26,7 +26,7 @@ O parecer e a especificação estão concluídos. O MVP está em construção:
 cd apps/web
 pnpm install
 pnpm dev        # http://localhost:5173
-pnpm test       # 114 testes
+pnpm test       # 126 testes
 pnpm build
 ```
 
@@ -52,7 +52,8 @@ As funções da API são módulos ES (o pacote usa `"type": "module"`), então o
 - Reprodução do trace com controle de velocidade, atalhos de teclado e destaque da linha executada.
 - Modo caça aos bugs com quatro defeitos clássicos (acumulador não inicializado, condição invertida, índice fora do vetor e laço sem incremento): execução do programa quebrado, marcação da linha, escolha da causa e correção validada por casos de teste.
 - Editor de código com destaque de sintaxe em tempo real (palavras-chave, tipos, operadores lógicos, textos, números e comentários), usado no laboratório e no caça aos bugs, com Tab de dois espaços, Enter que copia a recuo da linha e contador de linhas.
-- Montagem por blocos no laboratório: variável (com tipo), ler, escrever, se/senão, enquanto e para, inseridos na linha do cursor já indentados, com o nome a trocar selecionado.
+- Paleta de blocos que insere um modelo no cursor do editor, já indentado, com o nome a trocar selecionado.
+- Montador de blocos no laboratório: o estudante encaixa Ler, Escrever, Atribuir, Se/senão, Enquanto e Para, aninha blocos dentro dos laços e decisões, muda de lugar com as setas ou arrastando e vê o código gerado com destaque; o botão "Usar no editor" leva o programa para o campo de código. A montagem fica salva no navegador e as variáveis usadas podem ser declaradas com um clique.
 - Laboratório livre com entradas nomeadas e mensagens de erro na linha exata; programas e correções também aparecem com destaque no trace.
 - Progresso salvo no próprio navegador: rascunho e dicas do desafio, diagnósticos e correções do caça aos bugs, execuções do laboratório, com restauração ao recarregar e sincronização entre abas.
 - Tela "Meu progresso" com barra de atividades, identificação por apelido e código de turma, exportação da ficha em JSON e limpeza em duas etapas.
@@ -62,6 +63,8 @@ As funções da API são módulos ES (o pacote usa `"type": "module"`), então o
 ![Desafio com as previsões conferidas](capturas/desafio-conferido.png)
 
 ![Laboratório com paleta de blocos e código destacado](capturas/editor-blocos.png)
+
+![Montador de blocos com código gerado](capturas/montador-blocos.png)
 
 ![Diagnóstico correto no modo caça aos bugs](capturas/bugs-diagnostico.png)
 
@@ -102,7 +105,7 @@ O PIN do professor é guardado como hash (scrypt), a sessão usa cookie `httpOnl
 
 ## Próximos passos
 
-1. Montagem por blocos com arrastar e reordenar (hoje os blocos são inseridos no cursor).
+1. Fluxograma visual com setas, ligado aos blocos do montador.
 2. Mais desafios de predição e de bugs, com a meta de 20 traces dourados.
 3. Acessibilidade AA e pacote SCORM.
 4. Atualização em tempo real do painel por conexão contínua (SSE), no lugar da consulta a cada 5 segundos.
