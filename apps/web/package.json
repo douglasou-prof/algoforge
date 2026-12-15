@@ -15,7 +15,8 @@
     "typecheck": "tsc --noEmit",
     "golden": "tsx scripts/generate-golden.ts",
     "run:alg": "tsx scripts/run.ts",
-    "capturar": "node scripts/capturar.mjs"
+    "capturar": "node scripts/capturar.mjs",
+    "capturar:bugs": "node scripts/capturar-bugs.mjs"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^8.0.0",

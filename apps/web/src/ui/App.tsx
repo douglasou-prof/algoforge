@@ -1,8 +1,9 @@
 import { useState } from "react";
+import { Cacador } from "./Cacador";
 import { Desafio } from "./Desafio";
 import { Lab } from "./Lab";
 
-type Aba = "desafio" | "laboratorio";
+type Aba = "desafio" | "bugs" | "laboratorio";
 
 export function App() {
   const [aba, setAba] = useState<Aba>("desafio");
@@ -34,6 +35,14 @@ export function App() {
           <button
             type="button"
             className="aba"
+            aria-current={aba === "bugs" ? "page" : undefined}
+            onClick={() => setAba("bugs")}
+          >
+            Caça aos bugs
+          </button>
+          <button
+            type="button"
+            className="aba"
             aria-current={aba === "laboratorio" ? "page" : undefined}
             onClick={() => setAba("laboratorio")}
           >
@@ -43,13 +52,13 @@ export function App() {
       </header>
 
       <main id="conteudo" className="conteudo">
-        {aba === "desafio" ? <Desafio /> : <Lab />}
+        {aba === "desafio" ? <Desafio /> : aba === "bugs" ? <Cacador /> : <Lab />}
       </main>
 
       <footer className="rodape">
         <p>
-          AlgoForge · protótipo do MVP · conteúdo CC BY-NC-SA 4.0 · o progresso fica apenas neste
-          navegador nesta versão.
+          AlgoForge · protótipo do MVP · conteúdo CC BY-NC-SA 4.0 · desafio de predição, quatro
+          bugs para diagnosticar e laboratório livre.
         </p>
       </footer>
     </div>

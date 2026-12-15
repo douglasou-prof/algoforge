@@ -15,7 +15,7 @@ O parecer e a especificação estão concluídos. O MVP está em construção:
 | F0 | Parecer, objetivos de aprendizagem e especificação técnica | concluída |
 | F1 | Interpretador de pseudocódigo com trace | concluída |
 | F2 | Interface do desafio com tabela de predição e passo a passo | protótipo funcional |
-| F3 | Modo caça aos bugs | planejada |
+| F3 | Modo caça aos bugs | protótipo funcional com 4 defeitos |
 | F4 | Painel do professor e persistência | planejada |
 | F5 | Acessibilidade, SCORM e publicação | publicação concluída; acessibilidade e SCORM pendentes |
 
@@ -25,7 +25,7 @@ O parecer e a especificação estão concluídos. O MVP está em construção:
 cd apps/web
 pnpm install
 pnpm dev        # http://localhost:5173
-pnpm test       # 36 testes
+pnpm test       # 44 testes
 pnpm build
 ```
 
@@ -41,9 +41,12 @@ pnpm run:alg examples/soma.alg n=5
 - Trace determinístico com linha, coluna, variáveis tipadas, condições avaliadas, saída e erros classificados.
 - Desafio "Soma de 1 a N" com três casos, incluindo um caso-limite, previsão antes da execução e dicas progressivas.
 - Reprodução do trace com controle de velocidade, atalhos de teclado e destaque da linha executada.
+- Modo caça aos bugs com quatro defeitos clássicos (acumulador não inicializado, condição invertida, índice fora do vetor e laço sem incremento): execução do programa quebrado, marcação da linha, escolha da causa e correção validada por casos de teste.
 - Laboratório livre com editor, entradas nomeadas e mensagens de erro na linha exata.
 
 ![Desafio com as previsões conferidas](capturas/desafio-conferido.png)
+
+![Diagnóstico correto no modo caça aos bugs](capturas/bugs-diagnostico.png)
 
 ## Documentação
 
@@ -70,10 +73,10 @@ schema-desafio.json
 
 ## Próximos passos
 
-1. Modo caça aos bugs com defeitos injetados e protocolo de depuração.
-2. Editor com destaque de sintaxe e montagem por blocos.
+1. Editor com destaque de sintaxe e montagem por blocos.
+2. Mais desafios de predição e de bugs, com a meta de 20 traces dourados.
 3. Persistência local do progresso e exportação de eventos.
-4. Publicação no GitHub e na Vercel, com CI de testes e validação de conteúdo.
+4. Painel do professor, acessibilidade AA e pacote SCORM.
 
 ## Licença
 

@@ -1,10 +1,18 @@
 interface CodeViewProps {
   codigo: string;
   linhaAtual?: number;
+  linhaSelecionada?: number;
+  onSelecionarLinha?: (linha: number) => void;
   titulo?: string;
 }
 
-export function CodeView({ codigo, linhaAtual, titulo = "Programa" }: CodeViewProps) {
+export function CodeView({
+  codigo,
+  linhaAtual,
+  linhaSelecionada,
+  onSelecionarLinha,
+  titulo = "Programa",
+}: CodeViewProps) {
   const linhas = codigo.replace(/\n$/, "").split("\n");
   return (
     <figure className="codeview">
@@ -12,16 +20,43 @@ export function CodeView({ codigo, linhaAtual, titulo = "Programa" }: CodeViewPr
       <pre aria-label={`Código do ${titulo.toLowerCase()}`}>
         {linhas.map((linha, posicao) => {
           const numero = posicao + 1;
-          return (
-            <div
-              key={numero}
-              className={`codeview__linha${numero === linhaAtual ? " codeview__linha--atual" : ""}`}
-              aria-current={numero === linhaAtual ? "step" : undefined}
-            >
+          const classes = [
+            "codeview__linha",
+            numero === linhaAtual ? "codeview__linha--atual" : "",
+            numero === linhaSelecionada ? "codeview__linha--selecionada" : "",
+            onSelecionarLinha ? "codeview__linha--botao" : "",
+          ]
+            .filter(Boolean)
+            .join(" ");
+          const conteudo = (
+            <>
               <span className="codeview__numero" aria-hidden="true">
                 {numero}
               </span>
               <span className="codeview__texto">{linha === "" ? " " : linha}</span>
+            </>
+          );
+          if (onSelecionarLinha) {
+            return (
+              <button
+                key={numero}
+                type="button"
+                className={classes}
+                aria-label={`Linha ${numero}: ${linha.trim()}`}
+                aria-pressed={numero === linhaSelecionada}
+                onClick={() => onSelecionarLinha(numero)}
+              >
+                {conteudo}
+              </button>
+            );
+          }
+          return (
+            <div
+              key={numero}
+              className={classes}
+              aria-current={numero === linhaAtual ? "step" : undefined}
+            >
+              {conteudo}
             </div>
           );
         })}

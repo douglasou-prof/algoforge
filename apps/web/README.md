@@ -11,17 +11,20 @@ pnpm install
 pnpm dev         # servidor de desenvolvimento em http://localhost:5173
 pnpm build       # build de produção em dist/
 pnpm preview     # serve o build em http://localhost:4173
-pnpm test        # 36 testes: interpretador, traces dourados e interface
+pnpm test        # 44 testes: interpretador, conteúdo dos bugs, traces dourados e interface
 pnpm typecheck
 pnpm run:alg examples/soma.alg n=5
 pnpm capturar    # capturas de tela com o Chromium do sistema
+pnpm capturar:bugs  # capturas do modo caça aos bugs
 ```
 
 ## Telas
 
-O desafio pede que o estudante preveja a saída de três casos antes de executar. Depois da conferência, cada linha do programa pode ser percorrida com o painel de memória, a condição do laço e a saída parcial. O laboratório permite editar qualquer programa, informar entradas e ver o mesmo passo a passo. As setas esquerda e direita navegam pelos passos, Home volta ao início e End vai ao fim.
+O desafio pede que o estudante preveja a saída de três casos antes de executar. Depois da conferência, cada linha do programa pode ser percorrida com o painel de memória, a condição do laço e a saída parcial. O modo caça aos bugs apresenta quatro programas defeituosos: o estudante executa, clica na linha suspeita, escolhe a causa e corrige no editor, com a correção validada por casos de teste. O laboratório permite editar qualquer programa, informar entradas e ver o mesmo passo a passo. As setas esquerda e direita navegam pelos passos, Home volta ao início e End vai ao fim.
 
 ![Tela do desafio](../../capturas/desafio-conferido.png)
+
+![Diagnóstico no modo caça aos bugs](../../capturas/bugs-diagnostico.png)
 
 ## Interpretador
 
@@ -83,4 +86,4 @@ tests/
 
 ## Limitações atuais
 
-Não há subprogramas, registros, matrizes nem entrada interativa. A gramática não aceita nomes de programa que sejam palavras reservadas, como `vetor` ou `real`. O módulo de ordenação ainda não existe: ele será um motor separado, que reaproveita o formato de trace. A interface ainda não salva progresso, não tem editor com destaque de sintaxe e não implementa os modos de montagem por blocos e caça aos bugs.
+Não há subprogramas, registros, matrizes nem entrada interativa. A gramática não aceita nomes de programa que sejam palavras reservadas, como `vetor` ou `real`. O módulo de ordenação ainda não existe: ele será um motor separado, que reaproveita o formato de trace. A interface ainda não salva progresso, não tem editor com destaque de sintaxe e não implementa a montagem por blocos; o modo caça aos bugs cobre quatro defeitos clássicos e ainda não registra hipótese e categoria antes da correção.
