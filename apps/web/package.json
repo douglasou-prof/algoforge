@@ -16,7 +16,8 @@
     "golden": "tsx scripts/generate-golden.ts",
     "run:alg": "tsx scripts/run.ts",
     "capturar": "node scripts/capturar.mjs",
-    "capturar:bugs": "node scripts/capturar-bugs.mjs"
+    "capturar:bugs": "node scripts/capturar-bugs.mjs",
+    "capturar:progresso": "node scripts/capturar-progresso.mjs"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^8.0.0",

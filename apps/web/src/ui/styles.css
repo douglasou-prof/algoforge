@@ -838,3 +838,288 @@ select {
   font-size: 0.88rem;
   line-height: 1.6;
 }
+
+/* Navegação com cinco abas */
+nav[aria-label="Seções"] {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.aba__contador {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--azul-claro);
+  color: var(--azul-escuro);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.aba[aria-current="page"] .aba__contador {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.pill--ok {
+  background: var(--verde-claro);
+  color: var(--verde);
+}
+
+.registro {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+}
+
+.marca-concluido {
+  color: var(--verde);
+  font-weight: 800;
+}
+
+/* Progresso do estudante */
+.tela-progresso,
+.tela-professor {
+  display: grid;
+  gap: 16px;
+}
+
+.tela-progresso > *,
+.tela-professor > * {
+  min-width: 0;
+}
+
+.barra {
+  height: 14px;
+  border-radius: 999px;
+  background: var(--azul-claro);
+  overflow: hidden;
+  margin: 14px 0 8px;
+}
+
+.barra span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--azul), #5f86ff);
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+.barra--fina {
+  height: 9px;
+  margin: 6px 0 0;
+}
+
+.barra__texto {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+}
+
+.identidade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.identidade label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.identidade input,
+.professor__filtro input {
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  font: inherit;
+  background: #fff;
+}
+
+.progresso__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.atividade p {
+  font-size: 0.92rem;
+}
+
+.selo {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--fundo);
+  color: var(--tinta-suave);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.selo--ok {
+  background: var(--verde-claro);
+  color: var(--verde);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.btn--perigo {
+  border-color: #e7b4ae;
+  color: var(--vermelho);
+}
+
+.btn--perigo:hover {
+  background: var(--vermelho-claro);
+}
+
+/* Painel do professor */
+.professor__controles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.campo-arquivo {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  justify-items: start;
+}
+
+.campo-arquivo input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.campo-arquivo__botao {
+  cursor: pointer;
+}
+
+.campo-arquivo:focus-within .campo-arquivo__botao {
+  outline: 3px solid var(--foco, #93c5fd);
+  outline-offset: 2px;
+}
+
+.campo-arquivo input {
+  font: inherit;
+}
+
+.professor__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.professor__numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.numero {
+  display: grid;
+  gap: 4px;
+}
+
+.numero span {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tinta-suave);
+}
+
+.numero strong {
+  font-size: 1.5rem;
+}
+
+.barras {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.barras__topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.92rem;
+}
+
+.professor__filtro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.professor__filtro label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.professor__filtro input {
+  width: 130px;
+}
+
+.tabela-rolagem {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.tabela-turma {
+  min-width: 760px;
+  table-layout: auto;
+}
+
+.tabela-turma th:first-child,
+.tabela-turma th:nth-child(2),
+.tabela-turma th:nth-child(3) {
+  width: auto;
+}
+
+.tabela-turma th,
+.tabela-turma td {
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .topo {
+    align-items: flex-start;
+  }
+
+  nav[aria-label="Seções"] {
+    width: 100%;
+  }
+
+  .aba {
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+}

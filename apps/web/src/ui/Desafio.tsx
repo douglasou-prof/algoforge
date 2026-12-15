@@ -2,17 +2,23 @@ import { useMemo, useState } from "react";
 import { desafio01 } from "../content/desafio01";
 import { run } from "../lib/interpreter";
 import type { RunResult } from "../lib/interpreter/types";
+import { registroPrevisaoInicial, type RegistroPrevisao } from "../lib/progresso";
 import { passoEm, saidaCorresponde } from "../lib/trace";
 import { CodeView } from "./CodeView";
 import { Player } from "./Player";
+import { useProgresso } from "./progresso-contexto";
 import { usePlayer } from "./usePlayer";
 
 export function Desafio() {
   const desafio = desafio01;
-  const [previsoes, setPrevisoes] = useState<Record<string, string>>({});
+  const { progresso, atualizar } = useProgresso();
+  const registro = progresso.previsao[desafio.id];
+  const [previsoes, setPrevisoes] = useState<Record<string, string>>(
+    () => registro?.rascunho ?? {},
+  );
   const [resultados, setResultados] = useState<Record<string, RunResult> | null>(null);
   const [casoAtivo, setCasoAtivo] = useState(desafio.casos[0]?.id ?? "");
-  const [dicasVisiveis, setDicasVisiveis] = useState(0);
+  const [dicasVisiveis, setDicasVisiveis] = useState(registro?.dicas ?? 0);
 
   const trace = resultados?.[casoAtivo];
   const player = usePlayer(trace?.events.length ?? 0, trace);
@@ -25,18 +31,57 @@ export function Desafio() {
     ).length;
   }, [desafio.casos, previsoes, resultados]);
 
+  function persistir(parcial: Partial<RegistroPrevisao>) {
+    atualizar((atual) => {
+      const existente = atual.previsao[desafio.id] ?? registroPrevisaoInicial(desafio.casos.length);
+      return {
+        ...atual,
+        previsao: {
+          ...atual.previsao,
+          [desafio.id]: { ...existente, ...parcial },
+        },
+      };
+    });
+  }
+
   function conferir() {
     const proximos: Record<string, RunResult> = {};
     for (const caso of desafio.casos) {
       proximos[caso.id] = run(desafio.programa, { inputs: caso.entrada });
     }
     setResultados(proximos);
+    const totalAcertos = desafio.casos.filter((caso) =>
+      saidaCorresponde(previsoes[caso.id] ?? "", proximos[caso.id]),
+    ).length;
+    atualizar((atual) => {
+      const existente = atual.previsao[desafio.id] ?? registroPrevisaoInicial(desafio.casos.length);
+      return {
+        ...atual,
+        previsao: {
+          ...atual.previsao,
+          [desafio.id]: {
+            ...existente,
+            tentativas: existente.tentativas + 1,
+            acertos: totalAcertos,
+            total: desafio.casos.length,
+            concluido: totalAcertos === desafio.casos.length,
+            dicas: dicasVisiveis,
+            rascunho: previsoes,
+            atualizadoEm: new Date().toISOString(),
+          },
+        },
+      };
+    });
   }
 
   function refazer() {
     setResultados(null);
-    setPrevisoes({});
-    setDicasVisiveis(0);
+  }
+
+  function mostrarDica() {
+    const proximo = Math.min(dicasVisiveis + 1, desafio.dicas.length);
+    setDicasVisiveis(proximo);
+    persistir({ dicas: proximo });
   }
 
   return (
@@ -47,7 +92,10 @@ export function Desafio() {
             <p className="sobrelinha">Desafio · módulo {desafio.modulo}</p>
             <h1>{desafio.titulo}</h1>
           </div>
-          <span className="pill">{desafio.dificuldade}</span>
+          <div className="pills">
+            {registro?.concluido && <span className="pill pill--ok">concluído</span>}
+            <span className="pill">{desafio.dificuldade}</span>
+          </div>
         </div>
         <p>{desafio.enunciado}</p>
         <p className="contexto">{desafio.contexto}</p>
@@ -56,6 +104,13 @@ export function Desafio() {
           <li>objetivos {desafio.objetivos.join(", ")}</li>
           <li>3 casos de teste</li>
         </ul>
+        {registro && registro.tentativas > 0 && (
+          <p className="registro" aria-live="polite">
+            Melhor resultado: {registro.acertos} de {registro.total} · {registro.tentativas}{" "}
+            {registro.tentativas === 1 ? "tentativa" : "tentativas"} · {registro.dicas}{" "}
+            {registro.dicas === 1 ? "dica" : "dicas"}
+          </p>
+        )}
       </section>
 
       <div className="duas-colunas">
@@ -110,9 +165,11 @@ export function Desafio() {
                         inputMode="numeric"
                         value={previsoes[caso.id] ?? ""}
                         disabled={resultados !== null}
-                        onChange={(evento) =>
-                          setPrevisoes((atual) => ({ ...atual, [caso.id]: evento.target.value }))
-                        }
+                        onChange={(evento) => {
+                          const proximas = { ...previsoes, [caso.id]: evento.target.value };
+                          setPrevisoes(proximas);
+                          persistir({ rascunho: proximas });
+                        }}
                         placeholder="?"
                       />
                     </td>
@@ -160,7 +217,7 @@ export function Desafio() {
             <button
               type="button"
               className="link"
-              onClick={() => setDicasVisiveis((atual) => Math.min(atual + 1, desafio.dicas.length))}
+              onClick={mostrarDica}
               disabled={dicasVisiveis >= desafio.dicas.length}
             >
               {dicasVisiveis === 0 ? "Preciso de uma dica" : "Próxima dica"}

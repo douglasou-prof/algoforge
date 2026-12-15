@@ -2,9 +2,11 @@ import { useState } from "react";
 import { BUGS, type Bug } from "../content/bugs";
 import { run } from "../lib/interpreter";
 import type { RunResult } from "../lib/interpreter/types";
+import { registroBugInicial, type RegistroBug } from "../lib/progresso";
 import { normalizarSaida, passoEm } from "../lib/trace";
 import { CodeView } from "./CodeView";
 import { Player } from "./Player";
+import { useProgresso } from "./progresso-contexto";
 import { usePlayer } from "./usePlayer";
 
 interface ResultadoCaso {
@@ -34,11 +36,13 @@ interface BugPanelProps {
 }
 
 function BugPanel({ bug, numero, total, onProximo }: BugPanelProps) {
+  const { progresso, atualizar } = useProgresso();
+  const registro = progresso.bugs[bug.id];
   const [linha, setLinha] = useState<number | null>(null);
   const [causa, setCausa] = useState<string | null>(null);
   const [diagnostico, setDiagnostico] = useState<"certo" | "errado" | null>(null);
   const [tentativas, setTentativas] = useState(0);
-  const [dicasVisiveis, setDicasVisiveis] = useState(0);
+  const [dicasVisiveis, setDicasVisiveis] = useState(registro?.dicas ?? 0);
   const [investigacao, setInvestigacao] = useState<RunResult | null>(null);
   const [correcao, setCorrecao] = useState(bug.programa);
   const [resultados, setResultados] = useState<ResultadoCaso[] | null>(null);
@@ -47,6 +51,16 @@ function BugPanel({ bug, numero, total, onProximo }: BugPanelProps) {
   const passo = investigacao ? passoEm(investigacao.events, player.indice) : undefined;
   const aprovado = resultados !== null && resultados.every((item) => item.ok);
   const falhas = resultados ? resultados.filter((item) => !item.ok).length : 0;
+
+  function registrar(parcial: Partial<RegistroBug>) {
+    atualizar((atual) => {
+      const existente = atual.bugs[bug.id] ?? registroBugInicial();
+      return {
+        ...atual,
+        bugs: { ...atual.bugs, [bug.id]: { ...existente, ...parcial } },
+      };
+    });
+  }
 
   function investigar() {
     setInvestigacao(executarCaso(bug, bug.programa, bug.casoRevelador, bug.limiteInvestigacao));
@@ -62,6 +76,27 @@ function BugPanel({ bug, numero, total, onProximo }: BugPanelProps) {
     setTentativas((atual) => atual + 1);
     const certo = linha === bug.linhaSuspeita && causa === bug.causaCorreta;
     setDiagnostico(certo ? "certo" : "errado");
+    atualizar((atual) => {
+      const existente = atual.bugs[bug.id] ?? registroBugInicial();
+      return {
+        ...atual,
+        bugs: {
+          ...atual.bugs,
+          [bug.id]: {
+            ...existente,
+            diagnosticos: existente.diagnosticos + 1,
+            dicas: dicasVisiveis,
+            atualizadoEm: new Date().toISOString(),
+          },
+        },
+      };
+    });
+  }
+
+  function mostrarDica() {
+    const proximo = Math.min(dicasVisiveis + 1, bug.dicas.length);
+    setDicasVisiveis(proximo);
+    registrar({ dicas: proximo });
   }
 
   function testarCorrecao() {
@@ -84,6 +119,23 @@ function BugPanel({ bug, numero, total, onProximo }: BugPanelProps) {
       };
     });
     setResultados(proximos);
+    const aprovadoAgora = proximos.every((item) => item.ok);
+    atualizar((atual) => {
+      const existente = atual.bugs[bug.id] ?? registroBugInicial();
+      return {
+        ...atual,
+        bugs: {
+          ...atual.bugs,
+          [bug.id]: {
+            ...existente,
+            tentativasCorrecao: existente.tentativasCorrecao + 1,
+            concluido: existente.concluido || aprovadoAgora,
+            dicas: dicasVisiveis,
+            atualizadoEm: new Date().toISOString(),
+          },
+        },
+      };
+    });
   }
 
   return (
@@ -96,7 +148,10 @@ function BugPanel({ bug, numero, total, onProximo }: BugPanelProps) {
             </p>
             <h1>{bug.titulo}</h1>
           </div>
-          <span className="pill">{bug.dificuldade}</span>
+          <div className="pills">
+            {registro?.concluido && <span className="pill pill--ok">resolvido</span>}
+            <span className="pill">{bug.dificuldade}</span>
+          </div>
         </div>
         <p>{bug.enunciado}</p>
         <p className="contexto">{bug.contexto}</p>
@@ -105,6 +160,12 @@ function BugPanel({ bug, numero, total, onProximo }: BugPanelProps) {
           <li>diagnóstico + correção</li>
           <li>objetivos {bug.objetivos.join(", ")}</li>
         </ul>
+        {registro && (registro.diagnosticos > 0 || registro.concluido) && (
+          <p className="registro" aria-live="polite">
+            Diagnósticos: {registro.diagnosticos} · correções testadas: {registro.tentativasCorrecao}{" "}
+            · dicas: {registro.dicas}
+          </p>
+        )}
       </section>
 
       <section className="card" aria-labelledby="titulo-investigar">
@@ -198,7 +259,7 @@ function BugPanel({ bug, numero, total, onProximo }: BugPanelProps) {
               <button
                 type="button"
                 className="link"
-                onClick={() => setDicasVisiveis((atual) => Math.min(atual + 1, bug.dicas.length))}
+                onClick={mostrarDica}
                 disabled={dicasVisiveis >= bug.dicas.length}
               >
                 {dicasVisiveis === 0 ? "Preciso de uma dica" : "Próxima dica"}
@@ -309,6 +370,7 @@ function BugPanel({ bug, numero, total, onProximo }: BugPanelProps) {
 
 export function Cacador() {
   const [indice, setIndice] = useState(0);
+  const { progresso } = useProgresso();
   const bug = BUGS[indice];
 
   return (
@@ -338,6 +400,12 @@ export function Cacador() {
               onClick={() => setIndice(posicao)}
             >
               {posicao + 1}. {item.titulo}
+              {progresso.bugs[item.id]?.concluido && (
+                <span className="marca-concluido" aria-hidden="true">
+                  {" "}
+                  ✓
+                </span>
+              )}
             </button>
           ))}
         </div>

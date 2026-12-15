@@ -1,12 +1,26 @@
 import { useState } from "react";
+import { BUGS } from "../content/bugs";
+import { resumo } from "../lib/progresso";
 import { Cacador } from "./Cacador";
 import { Desafio } from "./Desafio";
 import { Lab } from "./Lab";
-
-type Aba = "desafio" | "bugs" | "laboratorio";
+import { ABAS, type Aba } from "./navegacao";
+import { Professor } from "./Professor";
+import { Progresso } from "./Progresso";
+import { ProgressoProvider, useProgresso } from "./progresso-contexto";
 
 export function App() {
+  return (
+    <ProgressoProvider>
+      <Aplicativo />
+    </ProgressoProvider>
+  );
+}
+
+function Aplicativo() {
   const [aba, setAba] = useState<Aba>("desafio");
+  const { progresso } = useProgresso();
+  const resumoAtual = resumo(progresso, BUGS.length);
 
   return (
     <div className="app">
@@ -24,41 +38,37 @@ export function App() {
           </div>
         </div>
         <nav aria-label="Seções">
-          <button
-            type="button"
-            className="aba"
-            aria-current={aba === "desafio" ? "page" : undefined}
-            onClick={() => setAba("desafio")}
-          >
-            Desafio
-          </button>
-          <button
-            type="button"
-            className="aba"
-            aria-current={aba === "bugs" ? "page" : undefined}
-            onClick={() => setAba("bugs")}
-          >
-            Caça aos bugs
-          </button>
-          <button
-            type="button"
-            className="aba"
-            aria-current={aba === "laboratorio" ? "page" : undefined}
-            onClick={() => setAba("laboratorio")}
-          >
-            Laboratório
-          </button>
+          {ABAS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className="aba"
+              aria-current={aba === item.id ? "page" : undefined}
+              onClick={() => setAba(item.id)}
+            >
+              {item.rotulo}
+              {item.id === "progresso" && (
+                <span className="aba__contador" aria-hidden="true">
+                  {resumoAtual.concluidas}/{resumoAtual.total}
+                </span>
+              )}
+            </button>
+          ))}
         </nav>
       </header>
 
       <main id="conteudo" className="conteudo">
-        {aba === "desafio" ? <Desafio /> : aba === "bugs" ? <Cacador /> : <Lab />}
+        {aba === "desafio" && <Desafio />}
+        {aba === "bugs" && <Cacador />}
+        {aba === "laboratorio" && <Lab />}
+        {aba === "progresso" && <Progresso onIrPara={setAba} />}
+        {aba === "professor" && <Professor />}
       </main>
 
       <footer className="rodape">
         <p>
-          AlgoForge · protótipo do MVP · conteúdo CC BY-NC-SA 4.0 · desafio de predição, quatro
-          bugs para diagnosticar e laboratório livre.
+          AlgoForge · MVP · conteúdo CC BY-NC-SA 4.0 · o progresso fica neste navegador e pode ser
+          exportado como ficha para o painel do professor.
         </p>
       </footer>
     </div>

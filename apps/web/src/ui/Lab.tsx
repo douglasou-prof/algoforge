@@ -5,6 +5,7 @@ import type { InputValue, RunResult } from "../lib/interpreter/types";
 import { passoEm } from "../lib/trace";
 import { CodeView } from "./CodeView";
 import { Player } from "./Player";
+import { useProgresso } from "./progresso-contexto";
 import { usePlayer } from "./usePlayer";
 
 function lerEntradas(texto: string): Record<string, InputValue> {
@@ -20,6 +21,7 @@ function lerEntradas(texto: string): Record<string, InputValue> {
 }
 
 export function Lab() {
+  const { atualizar } = useProgresso();
   const [codigo, setCodigo] = useState(programaSoma);
   const [entradas, setEntradas] = useState("n = 5");
   const [resultado, setResultado] = useState<RunResult | null>(null);
@@ -30,6 +32,10 @@ export function Lab() {
 
   function executar() {
     setResultado(run(codigo, { inputs: lerEntradas(entradas) }));
+    atualizar((atual) => ({
+      ...atual,
+      laboratorio: { execucoes: atual.laboratorio.execucoes + 1 },
+    }));
   }
 
   return (

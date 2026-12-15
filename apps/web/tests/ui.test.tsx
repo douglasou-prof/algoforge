@@ -2,10 +2,10 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { App } from "../src/ui/App";
-import { Desafio } from "../src/ui/Desafio";
 
+beforeEach(() => localStorage.clear());
 afterEach(() => cleanup());
 
 async function preverEConferir(valores: { caso: string; valor: string }[]) {
@@ -19,7 +19,7 @@ async function preverEConferir(valores: { caso: string; valor: string }[]) {
 
 describe("tela de desafio", () => {
   it("compara as previsões com a saída real", async () => {
-    render(<Desafio />);
+    render(<App />);
     await preverEConferir([
       { caso: "Caso do enunciado", valor: "15" },
       { caso: "N igual a 1", valor: "1" },
@@ -37,7 +37,7 @@ describe("tela de desafio", () => {
   });
 
   it("avança o passo a passo até a saída final", async () => {
-    render(<Desafio />);
+    render(<App />);
     const usuario = await preverEConferir([{ caso: "Caso do enunciado", valor: "15" }]);
 
     expect(screen.getByText(/passo 1 de \d+/)).toBeInTheDocument();
@@ -52,7 +52,7 @@ describe("tela de desafio", () => {
   });
 
   it("revela as dicas uma por vez", async () => {
-    render(<Desafio />);
+    render(<App />);
     const usuario = userEvent.setup();
     await usuario.click(screen.getByRole("button", { name: "Preciso de uma dica" }));
     expect(screen.getByText(/Dica 1/)).toBeInTheDocument();
