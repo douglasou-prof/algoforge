@@ -58,6 +58,21 @@ try {
   console.log(`estudante apareceu no painel sozinho após ${Math.round((Date.now() - inicio) / 1000)} s`);
   await professor.screenshot({ path: `${destino}/professor-online.png`, fullPage: true });
 
+  // 3b. Estudante sem internet: o progresso fica guardado e sobe sozinho quando a conexão volta.
+  const contextoEstudante = estudante.context();
+  await contextoEstudante.setOffline(true);
+  await estudante.getByRole("button", { name: "Laboratório" }).click();
+  await estudante.getByRole("button", { name: "Executar", exact: true }).click();
+  await estudante.getByRole("button", { name: "Turma" }).click();
+  await estudante.getByText("sem internet, progresso guardado").waitFor({ timeout: 10000 });
+  await estudante.getByText("1 aguardando envio").waitFor({ timeout: 5000 });
+  await estudante.screenshot({ path: `${destino}/turma-sem-internet.png`, fullPage: true });
+  console.log("progresso guardado sem internet");
+
+  await contextoEstudante.setOffline(false);
+  await estudante.getByText("em dia com a turma").waitFor({ timeout: 15000 });
+  console.log("envio retomado quando a conexão voltou");
+
   // 4. PIN errado mostra a mensagem de erro.
   const intruso = await novaPagina();
   await intruso.getByRole("button", { name: "Professor" }).click();

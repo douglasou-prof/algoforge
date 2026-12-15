@@ -11,6 +11,7 @@ const ROTULOS: Record<EstadoSync, string> = {
   pendente: "mudanças para enviar",
   sincronizando: "sincronizando",
   sincronizado: "em dia com a turma",
+  offline: "sem internet, progresso guardado",
   erro: "falha no envio",
 };
 
@@ -21,7 +22,7 @@ function dataHora(iso: string | null): string {
 }
 
 function CartaoConectado({ turma }: { turma: TurmaEstudante }) {
-  const { estado, mensagem, sair, sincronizarAgora } = useTurma();
+  const { estado, mensagem, temPendente, sair, sincronizarAgora } = useTurma();
 
   return (
     <section className="card" aria-labelledby="titulo-turma-conectada">
@@ -48,9 +49,16 @@ function CartaoConectado({ turma }: { turma: TurmaEstudante }) {
           <dt>Última sincronização</dt>
           <dd>{dataHora(turma.ultimaSync)}</dd>
         </div>
+        <div>
+          <dt>Envios guardados</dt>
+          <dd>{temPendente ? "1 aguardando envio" : "nenhum"}</dd>
+        </div>
       </dl>
       {mensagem && (
-        <p className={estado === "erro" ? "alerta alerta--erro" : "alerta"} role={estado === "erro" ? "alert" : "status"}>
+        <p
+          className={estado === "erro" || estado === "offline" ? "alerta alerta--erro" : "alerta"}
+          role={estado === "erro" || estado === "offline" ? "alert" : "status"}
+        >
           {mensagem}
         </p>
       )}
@@ -59,7 +67,7 @@ function CartaoConectado({ turma }: { turma: TurmaEstudante }) {
           type="button"
           className="btn btn--primary"
           onClick={() => void sincronizarAgora()}
-          disabled={estado === "sincronizando"}
+          disabled={estado === "sincronizando" || !temPendente}
         >
           Sincronizar agora
         </button>
@@ -68,8 +76,10 @@ function CartaoConectado({ turma }: { turma: TurmaEstudante }) {
         </button>
       </div>
       <p className="muted">
-        O progresso também continua salvo neste navegador. Se você trocar de computador, entre de
-        novo com o mesmo apelido para retomar o envio. A turma guarda apenas apelido, código e
+        O progresso também continua salvo neste navegador. Sem internet, as mudanças ficam
+        guardadas e são enviadas sozinhas quando a conexão voltar; ao recarregar a página, o envio
+        pendente é retomado. Se você trocar de computador, entre de novo com o mesmo apelido para
+        continuar de onde parou. A turma guarda apenas apelido, código e
         progresso — sem nome completo, e-mail ou identificação do dispositivo.
       </p>
     </section>
@@ -161,7 +171,7 @@ function FormularioEntrada() {
 
 export function Turma() {
   const { turma } = useTurma();
-  const [modo, setModo] = useState<"verificando" | "online" | "indisponivel">("verificando");
+  const [modo, setModo] = useState<"verificando" | "online" | "indisponivel" | "offline">("verificando");
 
   useEffect(() => {
     let ativo = true;
@@ -173,11 +183,33 @@ export function Turma() {
     };
   }, []);
 
+  // Quem já entrou na turma vê o próprio cartão mesmo sem conexão: o progresso fica guardado.
+  if (turma) return <CartaoConectado turma={turma} />;
+
   if (modo === "verificando") {
     return (
       <section className="card">
         <p className="sobrelinha">Modo turma</p>
         <h1>Verificando o servidor da turma...</h1>
+      </section>
+    );
+  }
+
+  if (modo === "offline") {
+    return (
+      <section className="card" aria-labelledby="titulo-turma-sem-conexao">
+        <div className="card__top">
+          <div>
+            <p className="sobrelinha">Modo turma</p>
+            <h1 id="titulo-turma-sem-conexao">Sem conexão com o servidor da turma</h1>
+          </div>
+          <span className="pill">sem internet</span>
+        </div>
+        <p>
+          Confira a internet do computador. O progresso continua salvo neste navegador e pode ser
+          exportado como ficha JSON na tela “Meu progresso”. Se você já entrou na turma, o envio
+          pendente é retomado sozinho quando a conexão voltar.
+        </p>
       </section>
     );
   }
@@ -204,5 +236,5 @@ export function Turma() {
     );
   }
 
-  return turma ? <CartaoConectado turma={turma} /> : <FormularioEntrada />;
+  return <FormularioEntrada />;
 }

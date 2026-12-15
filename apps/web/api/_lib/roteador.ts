@@ -155,7 +155,7 @@ async function rotaProgresso(req: RequisicaoApi, res: RespostaApi): Promise<void
   const dados = await corpo(req);
   const turma = normalizarCodigo(textoCampo(dados, "turma"));
   if (!CODIGO_ROTA.test(turma)) throw new ErroApi(400, "Código de turma inválido.");
-  const resultado = await gravarProgresso(token, turma, dados.progresso);
+  const resultado = await gravarProgresso(token, turma, dados.progresso, dados.versao);
   json(res, 200, resultado);
 }
 

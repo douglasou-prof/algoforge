@@ -29,6 +29,15 @@ export interface RegistroEstudante {
   criadoEm: string;
   atualizadoEm: string;
   progresso: Progresso;
+  /** Última versão de progresso aceita; versões iguais ou menores são ignoradas (reenvio fora de ordem). */
+  versaoProgresso?: number;
+}
+
+export interface ResultadoProgresso {
+  atualizadoEm: string;
+  versao: number;
+  /** True quando o servidor já tinha esta versão e não gravou nada de novo. */
+  ignorado: boolean;
 }
 
 export interface TurmaCriada {

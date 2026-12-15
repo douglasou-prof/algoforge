@@ -262,6 +262,80 @@ describe("API de turmas", () => {
     expect(res.statusCode).toBe(403);
   });
 
+  it("ignora reenvio da mesma versão e envio atrasado de versão antiga", async () => {
+    const turma = await criarTurma();
+    const estudante = await entrar(turma.codigo, "Ana");
+    const autorizacao = { authorization: `Bearer ${estudante.token}` };
+    const entrada = await login(turma.codigo, turma.pin);
+    const cookie = cookieDa(entrada);
+
+    const progresso = progressoInicial();
+    const ativacao = (dicas: number) => ({
+      tentativas: 1,
+      acertos: 3,
+      total: 3,
+      concluido: true,
+      dicas,
+      rascunho: {},
+      atualizadoEm: new Date().toISOString(),
+    });
+
+    // Versão 1: sem nenhuma atividade.
+    const v1 = await chamar("PUT", "/api/progresso", {
+      body: { turma: turma.codigo, progresso, versao: 1 },
+      headers: autorizacao,
+    });
+    expect(jsonDa(v1)).toMatchObject({ versao: 1, ignorado: false });
+
+    // Versão 2: previsão concluída com 1 dica.
+    const comDica = { ...progresso, previsao: { ...progresso.previsao, "loop-soma-1": ativacao(1) } };
+    const v2 = await chamar("PUT", "/api/progresso", {
+      body: { turma: turma.codigo, progresso: comDica, versao: 2 },
+      headers: autorizacao,
+    });
+    expect(jsonDa(v2)).toMatchObject({ versao: 2, ignorado: false });
+    const gravado = jsonDa(v2).atualizadoEm;
+
+    // Reenvio da versão 2 (resposta perdida) não muda nada nem troca a data.
+    const repetido = await chamar("PUT", "/api/progresso", {
+      body: { turma: turma.codigo, progresso, versao: 2 },
+      headers: autorizacao,
+    });
+    expect(jsonDa(repetido)).toEqual({ atualizadoEm: gravado, versao: 2, ignorado: true });
+
+    // Versão 1 atrasada não apaga a versão 2.
+    const atrasado = await chamar("PUT", "/api/progresso", {
+      body: { turma: turma.codigo, progresso, versao: 1 },
+      headers: autorizacao,
+    });
+    expect(jsonDa(atrasado)).toMatchObject({ versao: 2, ignorado: true });
+
+    const painel = await chamar("GET", `/api/turmas/${turma.codigo}/painel`, { headers: { cookie } });
+    expect(jsonDa(painel)).toMatchObject({ alunos: 1, dicas: 1 });
+  });
+
+  it("aceita envio sem versão (cliente antigo) e recusa versão inválida", async () => {
+    const turma = await criarTurma();
+    const estudante = await entrar(turma.codigo, "Ana");
+    const autorizacao = { authorization: `Bearer ${estudante.token}` };
+
+    const semVersao = await chamar("PUT", "/api/progresso", {
+      body: { turma: turma.codigo, progresso: progressoInicial() },
+      headers: autorizacao,
+    });
+    expect(semVersao.statusCode).toBe(200);
+    expect(jsonDa(semVersao)).toMatchObject({ versao: 1, ignorado: false });
+
+    for (const versao of [0, -3, 1.5, "2", true]) {
+      const invalida = await chamar("PUT", "/api/progresso", {
+        body: { turma: turma.codigo, progresso: progressoInicial(), versao },
+        headers: autorizacao,
+      });
+      expect(invalida.statusCode).toBe(400);
+      expect(jsonDa(invalida)).toMatchObject({ erro: expect.stringContaining("Versão") });
+    }
+  });
+
   it("recusa token inválido no envio de progresso", async () => {
     const turma = await criarTurma();
     const res = await chamar("PUT", "/api/progresso", {

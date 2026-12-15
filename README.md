@@ -26,7 +26,7 @@ O parecer e a especificação estão concluídos. O MVP está em construção:
 cd apps/web
 pnpm install
 pnpm dev        # http://localhost:5173
-pnpm test       # 84 testes
+pnpm test       # 89 testes
 pnpm build
 ```
 
@@ -90,13 +90,13 @@ schema-desafio.json
 
 ## Limites da versão atual
 
-O progresso também fica salvo no navegador, como cópia de segurança. O modo turma online usa funções da Vercel e um armazenamento Blob privado: o professor cria a turma, o estudante entra com código e apelido e o painel se atualiza sozinho a cada 5 segundos (e ao voltar para a aba), com botão para pausar e retomada automática quando a conexão cai. Quem cria a turma já entra no painel com sessão aberta, sem digitar o PIN de novo. O painel offline por fichas JSON continua disponível para quando não houver turma ou internet.
+O progresso também fica salvo no navegador, como cópia de segurança. O modo turma online usa funções da Vercel e um armazenamento Blob privado: o professor cria a turma, o estudante entra com código e apelido e o painel se atualiza sozinho a cada 5 segundos (e ao voltar para a aba), com botão para pausar e retomada automática quando a conexão cai. Quem cria a turma já entra no painel com sessão aberta, sem digitar o PIN de novo. O estudante tem uma fila offline: cada mudança de progresso recebe um número de versão, fica guardada no navegador até o servidor confirmar, é reenviada sozinha quando a internet volta e o servidor ignora reenvios e versões atrasadas. O painel offline por fichas JSON continua disponível para quando não houver turma ou internet.
 
 O PIN do professor é guardado como hash (scrypt), a sessão usa cookie `httpOnly` assinado com validade de 2 horas e o estudante recebe um token pseudônimo; o servidor guarda apenas o hash desse token. O limite de tentativas de PIN e de criação de turmas funciona em memória, por instância. A ficha e a turma não coletam nome completo, e-mail nem identificador de dispositivo.
 
 ## Próximos passos
 
-1. Limite de tentativas com armazenamento compartilhado entre instâncias e fila offline com idempotência no envio do progresso.
+1. Limite de tentativas de PIN e de criação de turmas com armazenamento compartilhado entre instâncias.
 2. Editor com destaque de sintaxe e montagem por blocos.
 3. Mais desafios de predição e de bugs, com a meta de 20 traces dourados.
 4. Acessibilidade AA e pacote SCORM.

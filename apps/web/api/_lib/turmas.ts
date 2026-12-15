@@ -19,6 +19,7 @@ import type {
   EstudanteConectado,
   MetaTurma,
   RegistroEstudante,
+  ResultadoProgresso,
   TurmaCriada,
 } from "./tipos.js";
 
@@ -95,23 +96,42 @@ export async function autenticarProfessor(codigo: string, pin: string): Promise<
   return criarSessaoProfessor(meta.codigo);
 }
 
+const VERSAO_MAXIMA = 1_000_000_000;
+
+/** Sem versão (cliente antigo) aceita sempre; com versão, precisa ser inteiro positivo. */
+function lerVersao(bruta: unknown, atual: number): number {
+  if (bruta === undefined || bruta === null) return atual + 1;
+  if (typeof bruta !== "number" || !Number.isInteger(bruta) || bruta < 1 || bruta > VERSAO_MAXIMA) {
+    throw new ErroApi(400, "Versão do progresso inválida.");
+  }
+  return bruta;
+}
+
 export async function gravarProgresso(
   token: string,
   codigo: string,
   bruto: unknown,
-): Promise<{ atualizadoEm: string }> {
+  versaoBruta?: unknown,
+): Promise<ResultadoProgresso> {
   if (token.length < 20) throw new ErroApi(401, "Sessão de estudante inválida.");
   const armazenamento = obterArmazenamento();
   const id = idDoToken(token);
   const registro = await armazenamento.lerEstudante(codigo, id);
   if (!registro) throw new ErroApi(401, "Sessão de estudante expirada. Entre na turma de novo.");
 
+  const versaoAtual = registro.versaoProgresso ?? 0;
+  const versao = lerVersao(versaoBruta, versaoAtual);
+  // Reenvio da mesma versão ou envio atrasado de uma versão antiga não sobrescreve dados mais novos.
+  if (versaoAtual > 0 && versao <= versaoAtual) {
+    return { atualizadoEm: registro.atualizadoEm, versao: versaoAtual, ignorado: true };
+  }
+
   const progresso = normalizarProgresso(bruto);
   progresso.identidade = { apelido: registro.apelido, turma: registro.turma };
   const atualizadoEm = new Date().toISOString();
-  const atualizado: RegistroEstudante = { ...registro, atualizadoEm, progresso };
+  const atualizado: RegistroEstudante = { ...registro, atualizadoEm, progresso, versaoProgresso: versao };
   await armazenamento.gravarEstudante(codigo, id, atualizado);
-  return { atualizadoEm };
+  return { atualizadoEm, versao, ignorado: false };
 }
 
 /** Uma linha por apelido: se o mesmo apelido entrou duas vezes, vale o envio mais recente. */

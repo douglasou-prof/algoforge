@@ -351,3 +351,125 @@ describe("atualização automática do painel", () => {
     expect(screen.getByRole("button", { name: "Criar turma" })).toBeInTheDocument();
   });
 });
+
+describe("fila offline do estudante", () => {
+  const TOKEN = "token-de-teste-com-mais-de-20-caracteres";
+  const CHAVE = "algoforge:turma:v1";
+
+  function seedTurma(extra: Record<string, unknown> = {}) {
+    localStorage.setItem(
+      CHAVE,
+      JSON.stringify({
+        codigo: "K7M2QX",
+        apelido: "ana",
+        token: TOKEN,
+        ultimaSync: null,
+        versao: 0,
+        pendente: null,
+        ...extra,
+      }),
+    );
+  }
+
+  function envios() {
+    return chamadas.filter((chamada) => chamada.url === "/api/progresso");
+  }
+
+  async function abrirTurma() {
+    render(<App />);
+    const usuario = userEvent.setup();
+    await usuario.click(screen.getByRole("button", { name: "Turma" }));
+    await screen.findByRole("heading", { name: "Olá, ana" });
+    return usuario;
+  }
+
+  it("guarda o progresso sem internet e envia quando a conexão volta", async () => {
+    manipulador = (url) => {
+      if (url.endsWith("/api/status")) return json({ modo: "online" });
+      if (url === "/api/progresso") throw new TypeError("Failed to fetch");
+      return json({}, 404);
+    };
+    seedTurma();
+    await abrirTurma();
+
+    expect(
+      await screen.findByText(
+        "Sem internet. O progresso está guardado neste navegador e será enviado quando a conexão voltar.",
+         {},
+         { timeout: 4000 },
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByText("1 aguardando envio")).toBeInTheDocument();
+    expect(screen.getByText("sem internet, progresso guardado")).toBeInTheDocument();
+
+    const salvo = JSON.parse(localStorage.getItem(CHAVE) ?? "{}");
+    expect(salvo.pendente).toMatchObject({ versao: salvo.versao });
+    expect(salvo.versao).toBeGreaterThanOrEqual(1);
+    expect(envios().length).toBe(1);
+
+    // A internet volta: envia na hora, sem esperar o tempo de nova tentativa.
+    manipulador = (url) => {
+      if (url === "/api/progresso") return json({ atualizadoEm: new Date().toISOString(), versao: salvo.versao, ignorado: false });
+      return json({}, 404);
+    };
+    act(() => {
+      window.dispatchEvent(new Event("online"));
+    });
+
+    await waitFor(() => expect(screen.getByText("Progresso enviado para a turma.")).toBeInTheDocument());
+    expect(screen.getByText("em dia com a turma")).toBeInTheDocument();
+    expect(screen.getByText("nenhum")).toBeInTheDocument();
+    const depois = JSON.parse(localStorage.getItem(CHAVE) ?? "{}");
+    expect(depois.pendente).toBeNull();
+    expect(envios().at(-1)?.init?.body).toContain(`"versao":${salvo.versao}`);
+  });
+
+  it("recua com espera crescente quando o servidor falha e avisa que vai tentar de novo", async () => {
+    const atrasos: number[] = [];
+    const original = window.setTimeout;
+    vi.spyOn(window, "setTimeout").mockImplementation(((fn: () => void, ms?: number, ...rest: unknown[]) => {
+      atrasos.push(Number(ms));
+      return original(fn, ms, ...rest);
+    }) as unknown as typeof window.setTimeout);
+
+    manipulador = (url) => {
+      if (url.endsWith("/api/status")) return json({ modo: "online" });
+      if (url === "/api/progresso") return json({ erro: "Serviço fora do ar." }, 503);
+      return json({}, 404);
+    };
+    seedTurma();
+
+    try {
+      await abrirTurma();
+      expect(
+        await screen.findByText(/Serviço fora do ar\. O progresso está guardado e será enviado de novo\./, {}, { timeout: 4000 }),
+      ).toBeInTheDocument();
+      expect(screen.getByText("falha no envio")).toBeInTheDocument();
+      expect(atrasos).toContain(5000);
+    } finally {
+      vi.restoreAllMocks();
+    }
+  });
+
+  it("retoma o envio pendente ao recarregar a página, com uma versão nova", async () => {
+    manipulador = (url) => {
+      if (url.endsWith("/api/status")) return json({ modo: "online" });
+      if (url === "/api/progresso") return json({ atualizadoEm: new Date().toISOString(), versao: 6, ignorado: false });
+      return json({}, 404);
+    };
+    seedTurma({
+      versao: 5,
+      pendente: { versao: 5, progresso: { versao: 1 }, criadoEm: new Date().toISOString() },
+    });
+
+    await abrirTurma();
+
+    await waitFor(() => expect(screen.getByText("Progresso enviado para a turma.")).toBeInTheDocument(), {
+      timeout: 4000,
+    });
+    const ultimo = envios().at(-1);
+    expect(ultimo?.init?.method).toBe("PUT");
+    expect(ultimo?.init?.body).toContain('"versao":6');
+    expect((ultimo?.init?.headers as Record<string, string>).Authorization).toBe(`Bearer ${TOKEN}`);
+  });
+});

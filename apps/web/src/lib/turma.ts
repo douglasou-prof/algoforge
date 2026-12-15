@@ -3,11 +3,22 @@ import type { Progresso, ResumoTurma } from "./progresso";
 export const CHAVE_TURMA = "algoforge:turma:v1";
 export const CHAVE_PROFESSOR = "algoforge:professor:v1";
 
+export interface PendenteSync {
+  /** Número de sequência do progresso; o servidor ignora versões que já recebeu. */
+  versao: number;
+  progresso: Progresso;
+  criadoEm: string;
+}
+
 export interface TurmaEstudante {
   codigo: string;
   apelido: string;
   token: string;
   ultimaSync: string | null;
+  /** Última versão gerada neste navegador (0 = nenhuma). */
+  versao: number;
+  /** Progresso ainda não confirmado pelo servidor; sobrevive ao recarregamento. */
+  pendente: PendenteSync | null;
 }
 
 export interface PainelOnline extends ResumoTurma {
@@ -62,15 +73,35 @@ export function carregarTurma(armazenamento = armazenamentoPadrao()): TurmaEstud
     ) {
       return null;
     }
+    const versao =
+      typeof dado.versao === "number" && Number.isInteger(dado.versao) && dado.versao >= 0 ? dado.versao : 0;
     return {
       codigo: dado.codigo,
       apelido: dado.apelido,
       token: dado.token,
       ultimaSync: typeof dado.ultimaSync === "string" ? dado.ultimaSync : null,
+      versao,
+      pendente: lerPendente(dado.pendente),
     };
   } catch {
     return null;
   }
+}
+
+function lerPendente(bruto: unknown): PendenteSync | null {
+  if (!bruto || typeof bruto !== "object") return null;
+  const dado = bruto as Partial<PendenteSync>;
+  if (
+    typeof dado.versao !== "number" ||
+    !Number.isInteger(dado.versao) ||
+    dado.versao < 1 ||
+    typeof dado.criadoEm !== "string" ||
+    !dado.progresso ||
+    typeof dado.progresso !== "object"
+  ) {
+    return null;
+  }
+  return { versao: dado.versao, progresso: dado.progresso, criadoEm: dado.criadoEm };
 }
 
 export function salvarTurma(turma: TurmaEstudante, armazenamento = armazenamentoPadrao()): void {
@@ -120,12 +151,13 @@ async function pedir<T>(url: string, init?: RequestInit): Promise<T> {
   return corpo as T;
 }
 
-export async function consultarModoTurma(): Promise<"online" | "indisponivel"> {
+export async function consultarModoTurma(): Promise<"online" | "indisponivel" | "offline"> {
   try {
     const dados = await pedir<{ modo?: string }>("/api/status");
     return dados.modo === "online" ? "online" : "indisponivel";
-  } catch {
-    return "indisponivel";
+  } catch (falha) {
+    // Sem resposta do servidor (ou servidor fora do ar) é diferente de modo não configurado.
+    return (falha as { status?: number }).status === 0 ? "offline" : "indisponivel";
   }
 }
 
@@ -141,14 +173,21 @@ export function entrarNaTurma(codigo: string, apelido: string): Promise<{
   });
 }
 
+export interface ResultadoEnvio {
+  atualizadoEm: string;
+  /** True quando o servidor já tinha esta versão e não gravou nada de novo. */
+  ignorado?: boolean;
+}
+
 export function enviarProgresso(
   turma: TurmaEstudante,
   progresso: Progresso,
-): Promise<{ atualizadoEm: string }> {
+  versao: number,
+): Promise<ResultadoEnvio> {
   return pedir("/api/progresso", {
     method: "PUT",
     headers: { Authorization: `Bearer ${turma.token}` },
-    body: JSON.stringify({ turma: turma.codigo, progresso }),
+    body: JSON.stringify({ turma: turma.codigo, progresso, versao }),
   });
 }
 

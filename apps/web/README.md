@@ -11,7 +11,7 @@ pnpm install
 pnpm dev         # servidor de desenvolvimento em http://localhost:5173
 pnpm build       # build de produção em dist/
 pnpm preview     # serve o build em http://localhost:4173
-pnpm test        # 84 testes: interpretador, conteúdo dos bugs, progresso, fichas, painel, API de turmas, traces dourados e interface
+pnpm test        # 89 testes: interpretador, conteúdo dos bugs, progresso, fichas, painel, API de turmas, traces dourados e interface
 pnpm typecheck
 pnpm run:alg examples/soma.alg n=5
 pnpm capturar    # capturas de tela com o Chromium do sistema
@@ -102,4 +102,4 @@ tests/
 
 ## Limitações atuais
 
-Não há subprogramas, registros, matrizes nem entrada interativa. A gramática não aceita nomes de programa que sejam palavras reservadas, como `vetor` ou `real`. O módulo de ordenação ainda não existe: ele será um motor separado, que reaproveita o formato de trace. A interface salva o progresso no navegador e, quando o modo turma está configurado, envia uma cópia para o servidor. O armazenamento de produção é um Blob privado da Vercel (`BLOB_READ_WRITE_TOKEN`), com alternativa em arquivo (`.data/`) no desenvolvimento. O painel se atualiza sozinho a cada 5 segundos (polling, sem SSE), pode ser pausado e mantém o último estado quando a conexão cai; ainda não há limite de tentativas compartilhado entre instâncias. Também faltam editor com destaque de sintaxe, montagem por blocos e pacote SCORM; o modo caça aos bugs cobre quatro defeitos clássicos e ainda não registra hipótese e categoria antes da correção.
+Não há subprogramas, registros, matrizes nem entrada interativa. A gramática não aceita nomes de programa que sejam palavras reservadas, como `vetor` ou `real`. O módulo de ordenação ainda não existe: ele será um motor separado, que reaproveita o formato de trace. A interface salva o progresso no navegador e, quando o modo turma está configurado, envia uma cópia para o servidor. O armazenamento de produção é um Blob privado da Vercel (`BLOB_READ_WRITE_TOKEN`), com alternativa em arquivo (`.data/`) no desenvolvimento. O painel se atualiza sozinho a cada 5 segundos (polling, sem SSE), pode ser pausado e mantém o último estado quando a conexão cai; o estudante tem fila offline com versões: cada mudança fica guardada no `localStorage` (`algoforge:turma:v1`, campo `pendente`) até o servidor confirmar, novas tentativas usam espera crescente e o servidor ignora versões repetidas ou atrasadas (`versaoProgresso`). Ainda não há limite de tentativas compartilhado entre instâncias. Também faltam editor com destaque de sintaxe, montagem por blocos e pacote SCORM; o modo caça aos bugs cobre quatro defeitos clássicos e ainda não registra hipótese e categoria antes da correção.
