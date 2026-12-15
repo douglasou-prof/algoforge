@@ -380,7 +380,7 @@ export function Cacador() {
             <p className="sobrelinha">Caça aos bugs · clínica de código</p>
             <h1>Encontre o defeito antes de corrigir</h1>
           </div>
-          <span className="pill">4 defeitos clássicos</span>
+          <span className="pill">{BUGS.length} defeitos de lógica</span>
         </div>
         <p>
           Cada programa tem um erro de lógica que pode passar despercebido. Execute, observe a

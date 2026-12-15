@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { desafio01 } from "../content/desafio01";
+import type { Desafio as DesafioTipo } from "../content/desafio01";
+import { DESAFIOS_PREDICAO } from "../content/predicao";
 import { run } from "../lib/interpreter";
 import type { RunResult } from "../lib/interpreter/types";
 import { registroPrevisaoInicial, type RegistroPrevisao } from "../lib/progresso";
@@ -10,7 +11,51 @@ import { useProgresso } from "./progresso-contexto";
 import { usePlayer } from "./usePlayer";
 
 export function Desafio() {
-  const desafio = desafio01;
+  const { progresso } = useProgresso();
+  const [idAtivo, setIdAtivo] = useState(DESAFIOS_PREDICAO[0].id);
+  const concluidos = DESAFIOS_PREDICAO.filter((item) => progresso.previsao[item.id]?.concluido).length;
+
+  return (
+    <div className="tela-desafios">
+      <nav className="seletor-desafios" aria-label="Desafios de predição">
+        <div className="seletor-desafios__topo">
+          <h2>Desafios de predição</h2>
+          <span className="pill pill--suave">
+            {concluidos} de {DESAFIOS_PREDICAO.length} concluídos
+          </span>
+        </div>
+        <ul>
+          {DESAFIOS_PREDICAO.map((item) => {
+            const registro = progresso.previsao[item.id];
+            return (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  className="desafio-item"
+                  aria-current={item.id === idAtivo ? "true" : undefined}
+                  onClick={() => setIdAtivo(item.id)}
+                >
+                  <span className="desafio-item__titulo">{item.titulo}</span>
+                  <span className="desafio-item__meta">
+                    {item.dificuldade} · {item.casos.length} casos
+                    {registro?.concluido && (
+                      <span className="selo selo--ok" aria-label="concluído">
+                        ✓
+                      </span>
+                    )}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+      <DesafioAtivo key={idAtivo} desafio={DESAFIOS_PREDICAO.find((item) => item.id === idAtivo) ?? DESAFIOS_PREDICAO[0]} />
+    </div>
+  );
+}
+
+function DesafioAtivo({ desafio }: { desafio: DesafioTipo }) {
   const { progresso, atualizar } = useProgresso();
   const registro = progresso.previsao[desafio.id];
   const [previsoes, setPrevisoes] = useState<Record<string, string>>(
@@ -102,7 +147,7 @@ export function Desafio() {
         <ul className="chips" aria-label="Informações do desafio">
           <li>{desafio.tempoEstimadoMin} min</li>
           <li>objetivos {desafio.objetivos.join(", ")}</li>
-          <li>3 casos de teste</li>
+          <li>{desafio.casos.length} casos de teste</li>
         </ul>
         {registro && registro.tentativas > 0 && (
           <p className="registro" aria-live="polite">
@@ -117,8 +162,8 @@ export function Desafio() {
         <section className="card">
           <CodeView codigo={desafio.programa} linhaAtual={passo?.linha} titulo="Programa completo" />
           <p className="legenda">
-            O programa lê N e soma os números de 1 até N. Durante o passo a passo, a linha que acabou
-            de executar fica destacada.
+            Leia o programa inteiro antes de prever. Durante o passo a passo, a linha que acabou de
+            executar fica destacada.
           </p>
         </section>
 
@@ -199,7 +244,7 @@ export function Desafio() {
                 <p className={acertos === desafio.casos.length ? "alerta alerta--ok" : "alerta"} role="status">
                   {acertos === desafio.casos.length
                     ? "Todas as previsões bateram com a execução."
-                    : `Você acertou ${acertos} de ${desafio.casos.length} previsões. Compare a saída real com a sua e abra o passo a passo para ver onde o valor de soma mudou.`}
+                    : `Você acertou ${acertos} de ${desafio.casos.length} previsões. Compare a saída real com a sua e abra o passo a passo para ver em que ponto a saída mudou.`}
                 </p>
                 <button type="button" className="btn" onClick={refazer}>
                   Refazer previsões

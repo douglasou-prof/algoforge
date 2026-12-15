@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { BUGS } from "../content/bugs";
-import { desafio01 } from "../content/desafio01";
+import { DESAFIOS_PREDICAO } from "../content/predicao";
 import { gerarFicha, resumo } from "../lib/progresso";
 import { baixarArquivo } from "./arquivo";
 import type { Aba } from "./navegacao";
@@ -26,8 +26,7 @@ export function Progresso({ onIrPara }: ProgressoProps) {
   const [mensagem, setMensagem] = useState("");
   const [confirmando, setConfirmando] = useState(false);
 
-  const previsao = progresso.previsao[desafio01.id];
-  const r = resumo(progresso, BUGS.length);
+  const r = resumo(progresso, BUGS.length, DESAFIOS_PREDICAO);
   const percentual = r.total > 0 ? Math.round((r.concluidas / r.total) * 100) : 0;
   const identidade = progresso.identidade;
   const podeExportar = identidade.apelido.trim() !== "" && identidade.turma.trim() !== "";
@@ -124,23 +123,28 @@ export function Progresso({ onIrPara }: ProgressoProps) {
       </section>
 
       <div className="progresso__grade">
-        <section className="card atividade">
-          <div className="card__top">
-            <h2>{desafio01.titulo}</h2>
-            <span className={previsao?.concluido ? "selo selo--ok" : "selo"}>
-              {previsao?.concluido ? "concluída" : "pendente"}
-            </span>
-          </div>
-          <p className="muted">Desafio de predição</p>
-          <p>
-            {previsao
-              ? `Melhor resultado: ${previsao.acertos} de ${previsao.total} · ${previsao.tentativas} ${previsao.tentativas === 1 ? "tentativa" : "tentativas"} · ${previsao.dicas} ${previsao.dicas === 1 ? "dica" : "dicas"}`
-              : "Ainda sem tentativas registradas."}
-          </p>
-          <button type="button" className="btn" onClick={() => onIrPara("desafio")}>
-            Abrir desafio
-          </button>
-        </section>
+        {DESAFIOS_PREDICAO.map((desafio) => {
+          const previsao = progresso.previsao[desafio.id];
+          return (
+            <section key={desafio.id} className="card atividade">
+              <div className="card__top">
+                <h2>{desafio.titulo}</h2>
+                <span className={previsao?.concluido ? "selo selo--ok" : "selo"}>
+                  {previsao?.concluido ? "concluída" : "pendente"}
+                </span>
+              </div>
+              <p className="muted">Desafio de predição · {desafio.dificuldade}</p>
+              <p>
+                {previsao
+                  ? `Melhor resultado: ${previsao.acertos} de ${previsao.total} · ${previsao.tentativas} ${previsao.tentativas === 1 ? "tentativa" : "tentativas"} · ${previsao.dicas} ${previsao.dicas === 1 ? "dica" : "dicas"}`
+                  : "Ainda sem tentativas registradas."}
+              </p>
+              <button type="button" className="btn" onClick={() => onIrPara("desafio")}>
+                Abrir desafios
+              </button>
+            </section>
+          );
+        })}
 
         {BUGS.map((bug) => {
           const registro = progresso.bugs[bug.id];

@@ -199,6 +199,107 @@ nav[aria-label="Seções"] {
   gap: 20px;
 }
 
+.tela-desafios {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 280px minmax(0, 1fr);
+  align-items: start;
+}
+
+.tela-desafio {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.seletor-desafios {
+  grid-column: 1;
+  grid-row: 1;
+  position: sticky;
+  top: 16px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 16px;
+}
+
+.seletor-desafios__topo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.seletor-desafios__topo h2 {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.seletor-desafios ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.desafio-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  padding: 8px 10px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: var(--fundo-suave, #f8fafc);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.desafio-item:hover {
+  border-color: var(--primaria, #4f46e5);
+}
+
+.desafio-item[aria-current="true"] {
+  border-color: var(--primaria, #4f46e5);
+  background: #eef2ff;
+  font-weight: 600;
+}
+
+.desafio-item__meta {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--texto-suave, #64748b);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .tela-desafios {
+    grid-template-columns: 1fr;
+  }
+
+  .seletor-desafios,
+  .tela-desafio {
+    grid-column: 1;
+  }
+
+  .seletor-desafios {
+    position: static;
+  }
+
+  .seletor-desafios ul {
+    max-height: none;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+}
+
 .card {
   background: var(--superficie);
   border: 1px solid var(--borda);

@@ -49,9 +49,34 @@ const CAUSAS: Record<string, Causa> = {
     id: "incremento",
     texto: "O laço não atualiza a variável de controle, então nunca termina.",
   },
+  troca: {
+    id: "troca",
+    texto: "As atribuições da troca usam a variável já sobrescrita, então o valor original se perde.",
+  },
+  divisao: {
+    id: "divisao",
+    texto: "A divisão é inteira e descarta a parte decimal, mas o resultado deveria ser real.",
+  },
+  limite: {
+    id: "limite",
+    texto: "O laço para antes da última posição do vetor, então o último elemento fica de fora.",
+  },
+  logica: {
+    id: "logica",
+    texto: "A condição usa ou onde deveria usar e, então aceita valores fora do intervalo.",
+  },
 };
 
-const ORDEM = ["acumulador", "condicao", "indice", "incremento"] as const;
+const ORDEM = [
+  "acumulador",
+  "condicao",
+  "indice",
+  "incremento",
+  "troca",
+  "divisao",
+  "limite",
+  "logica",
+] as const;
 
 function causas(correta: string): Causa[] {
   return ORDEM.map((id) => CAUSAS[id]).sort((a, b) =>
@@ -180,6 +205,137 @@ inicio
     i <- i + 1
   fimenquanto
   escreva(passos)
+fim
+`;
+
+const programaTroca = `algoritmo troca
+var
+  a: inteiro
+  b: inteiro
+  aux: inteiro
+inicio
+  leia(a)
+  leia(b)
+  se a > b entao
+    a <- b
+    b <- a
+  fimse
+  escreva(a)
+  escreva(b)
+fim
+`;
+
+const correcaoTroca = `algoritmo troca
+var
+  a: inteiro
+  b: inteiro
+  aux: inteiro
+inicio
+  leia(a)
+  leia(b)
+  se a > b entao
+    aux <- a
+    a <- b
+    b <- aux
+  fimse
+  escreva(a)
+  escreva(b)
+fim
+`;
+
+const programaDivisao = `algoritmo media
+var
+  a: inteiro
+  b: inteiro
+  c: inteiro
+  soma: inteiro
+  media: inteiro
+inicio
+  leia(a)
+  leia(b)
+  leia(c)
+  soma <- a + b + c
+  media <- soma div 3
+  escreva(media)
+fim
+`;
+
+const correcaoDivisao = `algoritmo media
+var
+  a: inteiro
+  b: inteiro
+  c: inteiro
+  soma: inteiro
+  media: real
+inicio
+  leia(a)
+  leia(b)
+  leia(c)
+  soma <- a + b + c
+  media <- soma / 3
+  escreva(media)
+fim
+`;
+
+const programaLimite = `algoritmo soma_vetor
+var
+  notas: vetor[4] de inteiro
+  i: inteiro
+  soma: inteiro
+inicio
+  notas[0] <- 4
+  notas[1] <- 7
+  notas[2] <- 10
+  notas[3] <- 13
+  soma <- 0
+  para i de 0 ate 2 faca
+    soma <- soma + notas[i]
+  fimpara
+  escreva(soma)
+fim
+`;
+
+const correcaoLimite = `algoritmo soma_vetor
+var
+  notas: vetor[4] de inteiro
+  i: inteiro
+  soma: inteiro
+inicio
+  notas[0] <- 4
+  notas[1] <- 7
+  notas[2] <- 10
+  notas[3] <- 13
+  soma <- 0
+  para i de 0 ate 3 faca
+    soma <- soma + notas[i]
+  fimpara
+  escreva(soma)
+fim
+`;
+
+const programaLogica = `algoritmo dentro
+var
+  n: inteiro
+inicio
+  leia(n)
+  se n >= 10 ou n <= 20 entao
+    escreva("dentro")
+  senao
+    escreva("fora")
+  fimse
+fim
+`;
+
+const correcaoLogica = `algoritmo dentro
+var
+  n: inteiro
+inicio
+  leia(n)
+  se n >= 10 e n <= 20 entao
+    escreva("dentro")
+  senao
+    escreva("fora")
+  fimse
 fim
 `;
 
@@ -317,5 +473,118 @@ export const BUGS: Bug[] = [
     correcao: correcaoIncremento,
     explicacao:
       "A variável i é a condição de parada, mas nada a altera dentro do laço: i < n continua verdadeiro para sempre. A correção é acrescentar i <- i + 1 dentro do laço. Para N = 0 o laço nem executa e a saída já era 0, o que mostra por que um caso-limite sozinho não revela esse defeito.",
+  },
+  {
+    id: "troca-sem-auxiliar",
+    titulo: "A troca que apaga o primeiro valor",
+    modulo: "representar",
+    dificuldade: "intermediário",
+    objetivos: ["OA3", "OA7"],
+    enunciado:
+      "O programa deveria mostrar dois números em ordem crescente. Com 8 e 3 ele mostra 3 e 3. Descubra qual linha apaga o valor original e corrija a troca.",
+    contexto:
+      "Duas equipes precisam trocar de lugar na fila. Sem guardar um dos lugares, a segunda pessoa pisa em cima da primeira.",
+    programa: programaTroca,
+    linhaSuspeita: 10,
+    trechoSuspeito: "a <- b",
+    causaCorreta: "troca",
+    causas: causas("troca"),
+    dicas: [
+      "Execute com 8 e 3 e veja os dois valores mostrados.",
+      "Quando a linha a <- b executa, o valor antigo de a some para sempre.",
+      "Guarde a em uma variável auxiliar antes de copiar b para a.",
+    ],
+    casos: [
+      { id: "83", descricao: "8 e 3 (fora de ordem)", entrada: { a: 8, b: 3 }, saidaEsperada: "3 8" },
+      { id: "25", descricao: "2 e 5 (já em ordem)", entrada: { a: 2, b: 5 }, saidaEsperada: "2 5" },
+    ],
+    casoRevelador: "83",
+    correcao: correcaoTroca,
+    explicacao:
+      "Na troca direta, a primeira atribuição sobrescreve a e o valor original se perde: b recebe o novo a, que já é b. Com a entrada 2 e 5 o programa acerta porque a troca não acontece, o que mostra por que um único caso não basta. A correção guarda a em aux antes de sobrescrever.",
+  },
+  {
+    id: "divisao-inteira-na-media",
+    titulo: "A média que perde a vírgula",
+    modulo: "representar",
+    dificuldade: "intermediário",
+    objetivos: ["OA2", "OA6", "OA7"],
+    enunciado:
+      "O programa deveria mostrar a média real de três notas. Para 1, 2 e 2 ele mostra 1. Corrija o cálculo sem mudar a fórmula.",
+    contexto:
+      "O boletim mostra a média com casas decimais. Com div, o resultado é cortado e a nota parece mais baixa do que é.",
+    programa: programaDivisao,
+    linhaSuspeita: 13,
+    trechoSuspeito: "media <- soma div 3",
+    causaCorreta: "divisao",
+    causas: causas("divisao"),
+    dicas: [
+      "Execute com 1, 2 e 2: a soma é 5, e a saída é 1.",
+      "div descarta a parte decimal; a divisão real usa /.",
+      "A variável media também precisa ser do tipo real para guardar o resultado.",
+    ],
+    casos: [
+      { id: "122", descricao: "1, 2 e 2 (média não exata)", entrada: { a: 1, b: 2, c: 2 }, saidaEsperada: "1.6666666666666667" },
+      { id: "246", descricao: "2, 4 e 6 (média exata)", entrada: { a: 2, b: 4, c: 6 }, saidaEsperada: "4" },
+    ],
+    casoRevelador: "122",
+    correcao: correcaoDivisao,
+    explicacao:
+      "O programa usa a divisão inteira e uma variável inteira: 5 div 3 dá 1, sem o resto. A correção declara media como real e troca div por /. Para 2, 4 e 6 o erro não aparece, porque a divisão é exata.",
+  },
+  {
+    id: "limite-do-laco",
+    titulo: "O último elemento que ficou de fora",
+    modulo: "representar",
+    dificuldade: "fácil",
+    objetivos: ["OA4", "OA9"],
+    enunciado:
+      "O programa soma as quatro notas do vetor, mas mostra 21 em vez de 34. Descubra qual limite do laço está errado e corrija.",
+    contexto:
+      "O relatório de vendas soma os totais da semana, mas o sábado e o domingo nunca entram na conta.",
+    programa: programaLimite,
+    linhaSuspeita: 12,
+    trechoSuspeito: "para i de 0 ate 2 faca",
+    causas: causas("limite"),
+    causaCorreta: "limite",
+    dicas: [
+      "Some as notas do vetor à mão e compare com o valor mostrado.",
+      "Um vetor de tamanho 4 tem posições de 0 a 3.",
+      "O para precisa ir até 3 para incluir a última posição.",
+    ],
+    casos: [{ id: "fixo", descricao: "Vetor 4, 7, 10 e 13", entrada: {}, saidaEsperada: "34" }],
+    casoRevelador: "fixo",
+    correcao: correcaoLimite,
+    explicacao:
+      "O laço para antes do último índice: i vai só até 2, e notas[3] fica de fora. A soma fica 4 + 7 + 10 = 21. A correção troca ate 2 por ate 3, que cobre todas as posições do vetor.",
+  },
+  {
+    id: "ou-no-lugar-de-e",
+    titulo: "O filtro que deixa todo mundo passar",
+    modulo: "representar",
+    dificuldade: "intermediário",
+    objetivos: ["OA5", "OA7"],
+    enunciado:
+      "O programa deveria dizer se um número está entre 10 e 20. Com 5 ele responde dentro. Descubra qual operador lógico está errado e corrija.",
+    contexto:
+      "Uma catraca aceita só quem tem entre 10 e 20 pontos no cartão. Com o operador trocado, a catraca libera qualquer cartão.",
+    programa: programaLogica,
+    linhaSuspeita: 6,
+    trechoSuspeito: 'se n >= 10 ou n <= 20 entao',
+    causaCorreta: "logica",
+    causas: causas("logica"),
+    dicas: [
+      "Execute com 5 e veja a resposta: ela deveria ser fora.",
+      "Um número que é maior ou igual a 10, ou menor ou igual a 20, nunca cai no senao.",
+      "Para estar nas duas condições ao mesmo tempo, a condição precisa usar e.",
+    ],
+    casos: [
+      { id: "n5", descricao: "5 (fora do intervalo)", entrada: { n: 5 }, saidaEsperada: "fora" },
+      { id: "n15", descricao: "15 (dentro do intervalo)", entrada: { n: 15 }, saidaEsperada: "dentro" },
+    ],
+    casoRevelador: "n5",
+    correcao: correcaoLogica,
+    explicacao:
+      "Com ou, basta uma das condições ser verdadeira. Todo número é maior ou igual a 10 ou menor ou igual a 20, então a resposta é sempre dentro. Com e, as duas condições precisam valer ao mesmo tempo. O caso 15 acerta com o programa quebrado, por isso o caso revelador é o 5.",
   },
 ];

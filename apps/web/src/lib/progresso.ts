@@ -183,15 +183,19 @@ export interface Resumo {
   dicas: number;
 }
 
-export function resumo(progresso: Progresso, bugsTotal: number): Resumo {
-  const previsaoConcluida = Object.values(progresso.previsao).some((item) => item.concluido);
+export function resumo(
+  progresso: Progresso,
+  bugsTotal: number,
+  desafios: { id: string }[] = [{ id: "loop-soma-1" }],
+): Resumo {
+  const previsaoConcluida = desafios.filter((item) => progresso.previsao[item.id]?.concluido).length;
   const bugsResolvidos = Object.values(progresso.bugs).filter((item) => item.concluido).length;
   const dicas =
     Object.values(progresso.previsao).reduce((soma, item) => soma + item.dicas, 0) +
     Object.values(progresso.bugs).reduce((soma, item) => soma + item.dicas, 0);
   return {
-    concluidas: (previsaoConcluida ? 1 : 0) + bugsResolvidos,
-    total: 1 + bugsTotal,
+    concluidas: previsaoConcluida + bugsResolvidos,
+    total: desafios.length + bugsTotal,
     bugsResolvidos,
     bugsTotal,
     dicas,

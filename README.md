@@ -14,8 +14,8 @@ O parecer e a especificação estão concluídos. O MVP está em construção:
 |---|---|---|
 | F0 | Parecer, objetivos de aprendizagem e especificação técnica | concluída |
 | F1 | Interpretador de pseudocódigo com trace | concluída |
-| F2 | Interface do desafio com tabela de predição e passo a passo | protótipo funcional |
-| F3 | Modo caça aos bugs | protótipo funcional com 4 defeitos |
+| F2 | Interface dos desafios de predição com tabela, passo a passo e catálogo | funcional com 10 desafios |
+| F3 | Modo caça aos bugs | funcional com 8 defeitos |
 | F4 | Persistência local, ficha do estudante e painel do professor | protótipo funcional (modo local, por fichas JSON) |
 | F4.1 | Modo turma online com código e PIN, com painel que se atualiza sozinho | protótipo funcional em produção (API em funções da Vercel + Blob privado) |
 | F5 | Acessibilidade, SCORM e publicação | publicado em produção (Vercel); acessibilidade e SCORM pendentes |
@@ -26,7 +26,7 @@ O parecer e a especificação estão concluídos. O MVP está em construção:
 cd apps/web
 pnpm install
 pnpm dev        # http://localhost:5173
-pnpm test       # 135 testes
+pnpm test       # 187 testes
 pnpm build
 ```
 
@@ -48,9 +48,10 @@ As funções da API são módulos ES (o pacote usa `"type": "module"`), então o
 
 - Interpretador em TypeScript para um subconjunto de pseudocódigo em português, com tipos, condicionais, laços `enquanto` e `para`, vetores e operadores lógicos.
 - Trace determinístico com linha, coluna, variáveis tipadas, condições avaliadas, saída e erros classificados.
-- Desafio "Soma de 1 a N" com três casos, incluindo um caso-limite, previsão antes da execução e dicas progressivas.
+- Catálogo com 10 desafios de predição (soma, contagem regressiva, fatorial, média real, par ou ímpar, inverter dígitos, contar pares, potência, tabuada e média de vetor), cada um com 2 ou 3 casos incluindo casos-limite, previsão antes da execução, dicas progressivas e lista lateral que marca os concluídos; o resultado de cada desafio fica guardado à parte.
+- Traces dourados: os 25 programas e casos de teste do catálogo (mais os 2 traces de referência do interpretador) são conferidos contra arquivos JSON em `tests/golden`.
 - Reprodução do trace com controle de velocidade, atalhos de teclado e destaque da linha executada.
-- Modo caça aos bugs com quatro defeitos clássicos (acumulador não inicializado, condição invertida, índice fora do vetor e laço sem incremento): execução do programa quebrado, marcação da linha, escolha da causa e correção validada por casos de teste.
+- Modo caça aos bugs com oito defeitos de lógica (acumulador não inicializado, condição invertida, índice fora do vetor, laço sem incremento, troca sem variável auxiliar, divisão inteira na média, laço que para antes da última posição e `ou` no lugar de `e`): execução do programa quebrado, marcação da linha, escolha da causa entre oito alternativas e correção validada por casos de teste.
 - Editor de código com destaque de sintaxe em tempo real (palavras-chave, tipos, operadores lógicos, textos, números e comentários), usado no laboratório e no caça aos bugs, com Tab de dois espaços, Enter que copia a recuo da linha e contador de linhas.
 - Fluxograma visual no montador: caixas de ação, molduras tracejadas para laços e decisões (com os ramos "verdadeiro" e "falso"), setas ortogonais, retorno "repete" e saída "falso"; o desenho acompanha cada mudança nos blocos.
 - Paleta de blocos que insere um modelo no cursor do editor, já indentado, com o nome a trocar selecionado.
@@ -62,6 +63,10 @@ As funções da API são módulos ES (o pacote usa `"type": "module"`), então o
 - Modo turma online: o professor cria uma turma e recebe código de 6 caracteres e PIN de 6 dígitos; o estudante entra só com código e apelido e o progresso sobe sozinho; o painel mostra a turma em tempo real, com CSV e encerramento da turma em duas etapas.
 
 ![Desafio com as previsões conferidas](capturas/desafio-conferido.png)
+
+![Catálogo de desafios de predição](capturas/desafios-predicao.png)
+
+![Lista do caça aos bugs com oito defeitos](capturas/caca-bugs-lista.png)
 
 ![Laboratório com paleta de blocos e código destacado](capturas/editor-blocos.png)
 
@@ -92,7 +97,8 @@ Diagramas: [arquitetura](arquitetura.png), [máquina de estados do desafio](flux
 apps/web/            aplicação React + interpretador
   src/lib/           interpretador e leitura do trace
   src/ui/            telas, player e estilos
-  src/content/       desafios embutidos
+  src/content/       desafios embutidos (predicao.ts, bugs.ts)
+  tests/golden/      traces dourados em JSON
   tests/             testes unitários, traces dourados e interface
 capturas/            capturas de tela do protótipo
 parecer-algoforge.md
@@ -108,7 +114,7 @@ O PIN do professor é guardado como hash (scrypt), a sessão usa cookie `httpOnl
 
 ## Próximos passos
 
-1. Mais desafios de predição e de bugs, com a meta de 20 traces dourados.
+1. Temas de desafios por módulo (decisões e vetores) e um modo livre em que o estudante cria o próprio desafio.
 2. Destacar no fluxograma a linha em execução, ligando o desenho ao trace.
 3. Acessibilidade AA e pacote SCORM.
 4. Atualização em tempo real do painel por conexão contínua (SSE), no lugar da consulta a cada 5 segundos.

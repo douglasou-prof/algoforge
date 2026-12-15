@@ -1,3 +1,4 @@
+import { DESAFIOS_PREDICAO } from "../src/content/predicao";
 import { describe, expect, it } from "vitest";
 import { BUGS } from "../src/content/bugs";
 import {
@@ -87,9 +88,17 @@ describe("progresso local", () => {
     };
     progresso.bugs["condicao-invertida"] = { ...registroBugInicial(), concluido: true, dicas: 2 };
 
-    const r = resumo(progresso, BUGS.length);
-    expect(r.concluidas).toBe(2);
-    expect(r.total).toBe(5);
+    progresso.previsao["para-fatorial"] = {
+      ...registroPrevisaoInicial(3),
+      concluido: true,
+      dicas: 0,
+    };
+
+    const r = resumo(progresso, BUGS.length, DESAFIOS_PREDICAO);
+    expect(r.concluidas).toBe(3);
+    expect(r.total).toBe(DESAFIOS_PREDICAO.length + BUGS.length);
+    expect(DESAFIOS_PREDICAO.length).toBeGreaterThanOrEqual(10);
+    expect(BUGS.length).toBeGreaterThanOrEqual(8);
     expect(r.bugsResolvidos).toBe(1);
     expect(r.dicas).toBe(3);
   });

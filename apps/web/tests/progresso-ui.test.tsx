@@ -4,7 +4,10 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { BUGS } from "../src/content/bugs";
+import { DESAFIOS_PREDICAO } from "../src/content/predicao";
 import { App } from "../src/ui/App";
+
+const TOTAL_ATIVIDADES = DESAFIOS_PREDICAO.length + BUGS.length;
 
 beforeEach(() => localStorage.clear());
 afterEach(() => cleanup());
@@ -46,7 +49,7 @@ describe("persistência do progresso", () => {
       "aria-valuenow",
       "1",
     );
-    expect(screen.getByText(/1 de 5 atividades concluídas/)).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`1 de ${TOTAL_ATIVIDADES} atividades concluídas`))).toBeInTheDocument();
     expect(screen.getByText(/Melhor resultado: 3 de 3/)).toBeInTheDocument();
   });
 
@@ -60,7 +63,7 @@ describe("persistência do progresso", () => {
     const segundoUsuario = userEvent.setup();
     await segundoUsuario.click(screen.getByRole("button", { name: "Meu progresso" }));
 
-    expect(screen.getByText(/1 de 5 atividades concluídas/)).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`1 de ${TOTAL_ATIVIDADES} atividades concluídas`))).toBeInTheDocument();
     expect(screen.getByText(/Melhor resultado: 3 de 3/)).toBeInTheDocument();
   });
 
@@ -71,7 +74,7 @@ describe("persistência do progresso", () => {
 
     await usuario.click(screen.getByRole("button", { name: "Meu progresso" }));
 
-    expect(screen.getByText(/1 de 5 atividades concluídas/)).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`1 de ${TOTAL_ATIVIDADES} atividades concluídas`))).toBeInTheDocument();
     expect(screen.getAllByText("resolvido").length).toBeGreaterThan(0);
   });
 
@@ -100,7 +103,7 @@ describe("persistência do progresso", () => {
     await usuario.click(screen.getByRole("button", { name: "Limpar progresso" }));
     await usuario.click(screen.getByRole("button", { name: "Sim, apagar" }));
 
-    expect(screen.getByText(/0 de 5 atividades concluídas/)).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`0 de ${TOTAL_ATIVIDADES} atividades concluídas`))).toBeInTheDocument();
     expect(screen.getByRole("progressbar", { name: "Atividades concluídas" })).toHaveAttribute(
       "aria-valuenow",
       "0",

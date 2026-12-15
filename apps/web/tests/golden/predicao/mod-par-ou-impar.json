@@ -1,0 +1,179 @@
+{
+  "programa": "algoritmo parimpar\nvar\n  n: inteiro\n  resto: inteiro\ninicio\n  leia(n)\n  resto <- n mod 2\n  se resto = 0 entao\n    escreva(\"par\")\n  senao\n    escreva(\"impar\")\n  fimse\nfim\n",
+  "casos": {
+    "n7": {
+      "events": [
+        {
+          "tipo": "passo",
+          "indice": 0,
+          "linha": 6,
+          "coluna": 3,
+          "variaveis": {
+            "n": {
+              "tipo": "inteiro",
+              "valor": 7
+            },
+            "resto": {
+              "tipo": "indefinido",
+              "valor": null
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 1,
+          "linha": 7,
+          "coluna": 3,
+          "variaveis": {
+            "n": {
+              "tipo": "inteiro",
+              "valor": 7
+            },
+            "resto": {
+              "tipo": "inteiro",
+              "valor": 1
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 2,
+          "linha": 8,
+          "coluna": 3,
+          "variaveis": {
+            "n": {
+              "tipo": "inteiro",
+              "valor": 7
+            },
+            "resto": {
+              "tipo": "inteiro",
+              "valor": 1
+            }
+          },
+          "condicao": {
+            "expressao": "(resto = 0)",
+            "valor": false
+          }
+        },
+        {
+          "tipo": "saida",
+          "indice": 3,
+          "linha": 11,
+          "valor": "impar"
+        },
+        {
+          "tipo": "passo",
+          "indice": 4,
+          "linha": 11,
+          "coluna": 5,
+          "variaveis": {
+            "n": {
+              "tipo": "inteiro",
+              "valor": 7
+            },
+            "resto": {
+              "tipo": "inteiro",
+              "valor": 1
+            }
+          }
+        },
+        {
+          "tipo": "fim",
+          "indice": 5,
+          "motivo": "ok"
+        }
+      ],
+      "output": [
+        "impar"
+      ],
+      "status": "ok"
+    },
+    "n4": {
+      "events": [
+        {
+          "tipo": "passo",
+          "indice": 0,
+          "linha": 6,
+          "coluna": 3,
+          "variaveis": {
+            "n": {
+              "tipo": "inteiro",
+              "valor": 4
+            },
+            "resto": {
+              "tipo": "indefinido",
+              "valor": null
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 1,
+          "linha": 7,
+          "coluna": 3,
+          "variaveis": {
+            "n": {
+              "tipo": "inteiro",
+              "valor": 4
+            },
+            "resto": {
+              "tipo": "inteiro",
+              "valor": 0
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 2,
+          "linha": 8,
+          "coluna": 3,
+          "variaveis": {
+            "n": {
+              "tipo": "inteiro",
+              "valor": 4
+            },
+            "resto": {
+              "tipo": "inteiro",
+              "valor": 0
+            }
+          },
+          "condicao": {
+            "expressao": "(resto = 0)",
+            "valor": true
+          }
+        },
+        {
+          "tipo": "saida",
+          "indice": 3,
+          "linha": 9,
+          "valor": "par"
+        },
+        {
+          "tipo": "passo",
+          "indice": 4,
+          "linha": 9,
+          "coluna": 5,
+          "variaveis": {
+            "n": {
+              "tipo": "inteiro",
+              "valor": 4
+            },
+            "resto": {
+              "tipo": "inteiro",
+              "valor": 0
+            }
+          }
+        },
+        {
+          "tipo": "fim",
+          "indice": 5,
+          "motivo": "ok"
+        }
+      ],
+      "output": [
+        "par"
+      ],
+      "status": "ok"
+    }
+  }
+}

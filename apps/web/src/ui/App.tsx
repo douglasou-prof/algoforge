@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { BUGS } from "../content/bugs";
 import { resumo } from "../lib/progresso";
+import { DESAFIOS_PREDICAO } from "../content/predicao";
 import { Cacador } from "./Cacador";
 import { Desafio } from "./Desafio";
 import { Lab } from "./Lab";
@@ -24,7 +25,7 @@ export function App() {
 function Aplicativo() {
   const [aba, setAba] = useState<Aba>("desafio");
   const { progresso } = useProgresso();
-  const resumoAtual = resumo(progresso, BUGS.length);
+  const resumoAtual = resumo(progresso, BUGS.length, DESAFIOS_PREDICAO);
 
   return (
     <div className="app">

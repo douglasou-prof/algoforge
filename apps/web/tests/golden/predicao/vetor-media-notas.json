@@ -1,0 +1,2217 @@
+{
+  "programa": "algoritmo vetormedia\nvar\n  notas: vetor[4] de inteiro\n  a: inteiro\n  b: inteiro\n  c: inteiro\n  d: inteiro\n  i: inteiro\n  soma: inteiro\ninicio\n  leia(a)\n  leia(b)\n  leia(c)\n  leia(d)\n  notas[0] <- a\n  notas[1] <- b\n  notas[2] <- c\n  notas[3] <- d\n  soma <- 0\n  para i de 0 ate 3 faca\n    soma <- soma + notas[i]\n  fimpara\n  escreva(soma)\n  escreva(soma / 4)\nfim\n",
+  "casos": {
+    "a": {
+      "events": [
+        {
+          "tipo": "passo",
+          "indice": 0,
+          "linha": 11,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "b": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "c": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "d": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "i": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "soma": {
+              "tipo": "indefinido",
+              "valor": null
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 1,
+          "linha": 12,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 7
+            },
+            "c": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "d": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "i": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "soma": {
+              "tipo": "indefinido",
+              "valor": null
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 2,
+          "linha": 13,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 7
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 8
+            },
+            "d": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "i": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "soma": {
+              "tipo": "indefinido",
+              "valor": null
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 3,
+          "linha": 14,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 7
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 8
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 9
+            },
+            "i": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "soma": {
+              "tipo": "indefinido",
+              "valor": null
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 4,
+          "linha": 15,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 7
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 8
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 9
+            },
+            "i": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "soma": {
+              "tipo": "indefinido",
+              "valor": null
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 5,
+          "linha": 16,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 7
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 7
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 8
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 9
+            },
+            "i": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "soma": {
+              "tipo": "indefinido",
+              "valor": null
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 6,
+          "linha": 17,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 7
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 8
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 7
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 8
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 9
+            },
+            "i": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "soma": {
+              "tipo": "indefinido",
+              "valor": null
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 7,
+          "linha": 18,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 7
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 8
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 9
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 7
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 8
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 9
+            },
+            "i": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "soma": {
+              "tipo": "indefinido",
+              "valor": null
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 8,
+          "linha": 19,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 7
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 8
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 9
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 7
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 8
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 9
+            },
+            "i": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "soma": {
+              "tipo": "inteiro",
+              "valor": 0
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 9,
+          "linha": 20,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 7
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 8
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 9
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 7
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 8
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 9
+            },
+            "i": {
+              "tipo": "inteiro",
+              "valor": 0
+            },
+            "soma": {
+              "tipo": "inteiro",
+              "valor": 0
+            }
+          },
+          "condicao": {
+            "expressao": "i <= 3",
+            "valor": true
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 10,
+          "linha": 21,
+          "coluna": 5,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 7
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 8
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 9
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 7
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 8
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 9
+            },
+            "i": {
+              "tipo": "inteiro",
+              "valor": 0
+            },
+            "soma": {
+              "tipo": "inteiro",
+              "valor": 6
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 11,
+          "linha": 20,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 7
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 8
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 9
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 7
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 8
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 9
+            },
+            "i": {
+              "tipo": "inteiro",
+              "valor": 1
+            },
+            "soma": {
+              "tipo": "inteiro",
+              "valor": 6
+            }
+          },
+          "condicao": {
+            "expressao": "i <= 3",
+            "valor": true
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 12,
+          "linha": 21,
+          "coluna": 5,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 7
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 8
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 9
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 7
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 8
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 9
+            },
+            "i": {
+              "tipo": "inteiro",
+              "valor": 1
+            },
+            "soma": {
+              "tipo": "inteiro",
+              "valor": 13
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 13,
+          "linha": 20,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 7
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 8
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 9
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 7
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 8
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 9
+            },
+            "i": {
+              "tipo": "inteiro",
+              "valor": 2
+            },
+            "soma": {
+              "tipo": "inteiro",
+              "valor": 13
+            }
+          },
+          "condicao": {
+            "expressao": "i <= 3",
+            "valor": true
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 14,
+          "linha": 21,
+          "coluna": 5,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 7
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 8
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 9
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 7
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 8
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 9
+            },
+            "i": {
+              "tipo": "inteiro",
+              "valor": 2
+            },
+            "soma": {
+              "tipo": "inteiro",
+              "valor": 21
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 15,
+          "linha": 20,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 7
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 8
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 9
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 7
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 8
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 9
+            },
+            "i": {
+              "tipo": "inteiro",
+              "valor": 3
+            },
+            "soma": {
+              "tipo": "inteiro",
+              "valor": 21
+            }
+          },
+          "condicao": {
+            "expressao": "i <= 3",
+            "valor": true
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 16,
+          "linha": 21,
+          "coluna": 5,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 7
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 8
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 9
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 7
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 8
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 9
+            },
+            "i": {
+              "tipo": "inteiro",
+              "valor": 3
+            },
+            "soma": {
+              "tipo": "inteiro",
+              "valor": 30
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 17,
+          "linha": 20,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 7
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 8
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 9
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 7
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 8
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 9
+            },
+            "i": {
+              "tipo": "inteiro",
+              "valor": 4
+            },
+            "soma": {
+              "tipo": "inteiro",
+              "valor": 30
+            }
+          },
+          "condicao": {
+            "expressao": "i <= 3",
+            "valor": false
+          }
+        },
+        {
+          "tipo": "saida",
+          "indice": 18,
+          "linha": 23,
+          "valor": "30"
+        },
+        {
+          "tipo": "passo",
+          "indice": 19,
+          "linha": 23,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 7
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 8
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 9
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 7
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 8
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 9
+            },
+            "i": {
+              "tipo": "inteiro",
+              "valor": 4
+            },
+            "soma": {
+              "tipo": "inteiro",
+              "valor": 30
+            }
+          }
+        },
+        {
+          "tipo": "saida",
+          "indice": 20,
+          "linha": 24,
+          "valor": "7.5"
+        },
+        {
+          "tipo": "passo",
+          "indice": 21,
+          "linha": 24,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 7
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 8
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 9
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 7
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 8
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 9
+            },
+            "i": {
+              "tipo": "inteiro",
+              "valor": 4
+            },
+            "soma": {
+              "tipo": "inteiro",
+              "valor": 30
+            }
+          }
+        },
+        {
+          "tipo": "fim",
+          "indice": 22,
+          "motivo": "ok"
+        }
+      ],
+      "output": [
+        "30",
+        "7.5"
+      ],
+      "status": "ok"
+    },
+    "b": {
+      "events": [
+        {
+          "tipo": "passo",
+          "indice": 0,
+          "linha": 11,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "b": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "c": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "d": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "i": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "soma": {
+              "tipo": "indefinido",
+              "valor": null
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 1,
+          "linha": 12,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "c": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "d": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "i": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "soma": {
+              "tipo": "indefinido",
+              "valor": null
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 2,
+          "linha": 13,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "d": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "i": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "soma": {
+              "tipo": "indefinido",
+              "valor": null
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 3,
+          "linha": 14,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "i": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "soma": {
+              "tipo": "indefinido",
+              "valor": null
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 4,
+          "linha": 15,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "i": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "soma": {
+              "tipo": "indefinido",
+              "valor": null
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 5,
+          "linha": 16,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "i": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "soma": {
+              "tipo": "indefinido",
+              "valor": null
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 6,
+          "linha": 17,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "indefinido",
+                  "valor": null
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "i": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "soma": {
+              "tipo": "indefinido",
+              "valor": null
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 7,
+          "linha": 18,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "i": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "soma": {
+              "tipo": "indefinido",
+              "valor": null
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 8,
+          "linha": 19,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "i": {
+              "tipo": "indefinido",
+              "valor": null
+            },
+            "soma": {
+              "tipo": "inteiro",
+              "valor": 0
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 9,
+          "linha": 20,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "i": {
+              "tipo": "inteiro",
+              "valor": 0
+            },
+            "soma": {
+              "tipo": "inteiro",
+              "valor": 0
+            }
+          },
+          "condicao": {
+            "expressao": "i <= 3",
+            "valor": true
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 10,
+          "linha": 21,
+          "coluna": 5,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "i": {
+              "tipo": "inteiro",
+              "valor": 0
+            },
+            "soma": {
+              "tipo": "inteiro",
+              "valor": 5
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 11,
+          "linha": 20,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "i": {
+              "tipo": "inteiro",
+              "valor": 1
+            },
+            "soma": {
+              "tipo": "inteiro",
+              "valor": 5
+            }
+          },
+          "condicao": {
+            "expressao": "i <= 3",
+            "valor": true
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 12,
+          "linha": 21,
+          "coluna": 5,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "i": {
+              "tipo": "inteiro",
+              "valor": 1
+            },
+            "soma": {
+              "tipo": "inteiro",
+              "valor": 10
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 13,
+          "linha": 20,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "i": {
+              "tipo": "inteiro",
+              "valor": 2
+            },
+            "soma": {
+              "tipo": "inteiro",
+              "valor": 10
+            }
+          },
+          "condicao": {
+            "expressao": "i <= 3",
+            "valor": true
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 14,
+          "linha": 21,
+          "coluna": 5,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "i": {
+              "tipo": "inteiro",
+              "valor": 2
+            },
+            "soma": {
+              "tipo": "inteiro",
+              "valor": 16
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 15,
+          "linha": 20,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "i": {
+              "tipo": "inteiro",
+              "valor": 3
+            },
+            "soma": {
+              "tipo": "inteiro",
+              "valor": 16
+            }
+          },
+          "condicao": {
+            "expressao": "i <= 3",
+            "valor": true
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 16,
+          "linha": 21,
+          "coluna": 5,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "i": {
+              "tipo": "inteiro",
+              "valor": 3
+            },
+            "soma": {
+              "tipo": "inteiro",
+              "valor": 22
+            }
+          }
+        },
+        {
+          "tipo": "passo",
+          "indice": 17,
+          "linha": 20,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "i": {
+              "tipo": "inteiro",
+              "valor": 4
+            },
+            "soma": {
+              "tipo": "inteiro",
+              "valor": 22
+            }
+          },
+          "condicao": {
+            "expressao": "i <= 3",
+            "valor": false
+          }
+        },
+        {
+          "tipo": "saida",
+          "indice": 18,
+          "linha": 23,
+          "valor": "22"
+        },
+        {
+          "tipo": "passo",
+          "indice": 19,
+          "linha": 23,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "i": {
+              "tipo": "inteiro",
+              "valor": 4
+            },
+            "soma": {
+              "tipo": "inteiro",
+              "valor": 22
+            }
+          }
+        },
+        {
+          "tipo": "saida",
+          "indice": 20,
+          "linha": 24,
+          "valor": "5.5"
+        },
+        {
+          "tipo": "passo",
+          "indice": 21,
+          "linha": 24,
+          "coluna": 3,
+          "variaveis": {
+            "notas": {
+              "tipo": "vetor",
+              "valor": [
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 5
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                },
+                {
+                  "tipo": "inteiro",
+                  "valor": 6
+                }
+              ]
+            },
+            "a": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "b": {
+              "tipo": "inteiro",
+              "valor": 5
+            },
+            "c": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "d": {
+              "tipo": "inteiro",
+              "valor": 6
+            },
+            "i": {
+              "tipo": "inteiro",
+              "valor": 4
+            },
+            "soma": {
+              "tipo": "inteiro",
+              "valor": 22
+            }
+          }
+        },
+        {
+          "tipo": "fim",
+          "indice": 22,
+          "motivo": "ok"
+        }
+      ],
+      "output": [
+        "22",
+        "5.5"
+      ],
+      "status": "ok"
+    }
+  }
+}
