@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import {
   baixarCsvTurma,
   carregarCodigoProfessor,
@@ -12,6 +12,9 @@ import {
   type PainelOnline as DadosPainel,
 } from "../lib/turma";
 import { baixarArquivo } from "./arquivo";
+
+/** Intervalo da atualização automática do painel. */
+export const INTERVALO_PAINEL_MS = 5000;
 
 function dataHora(iso: string | null): string {
   if (!iso) return "—";
@@ -28,30 +31,65 @@ export function ProfessorOnline() {
   const [criada, setCriada] = useState<{ codigo: string; pin: string } | null>(null);
   const [confirmandoEncerrar, setConfirmandoEncerrar] = useState(false);
   const [filtro, setFiltro] = useState("");
+  const [automatico, setAutomatico] = useState(true);
+  const [falhaSync, setFalhaSync] = useState("");
+  const emAndamento = useRef(false);
 
-  const carregar = useCallback(async (alvo: string) => {
-    setCarregando(true);
-    setErro("");
+  const carregar = useCallback(async (alvo: string, silencioso = false) => {
+    if (emAndamento.current) return false;
+    emAndamento.current = true;
+    if (!silencioso) {
+      setCarregando(true);
+      setErro("");
+    }
     try {
       const dados = await carregarPainelOnline(alvo);
       setPainel(dados);
       setMensagem("");
+      setFalhaSync("");
       setCodigo(alvo);
       salvarCodigoProfessor(alvo);
       return true;
     } catch (falha) {
       const status = (falha as { status?: number }).status;
+      const texto = falha instanceof Error ? falha.message : "Não foi possível carregar o painel.";
       if (status === 401) {
         setPainel(null);
+        setFalhaSync("");
         salvarCodigoProfessor("");
         setCodigo("");
+        setErro("A sessão expirou. Entre de novo com o código da turma e o PIN.");
+      } else if (silencioso) {
+        // Mantém o último painel na tela e tenta de novo no próximo ciclo.
+        setFalhaSync(texto);
+      } else {
+        setErro(texto);
       }
-      setErro(falha instanceof Error ? falha.message : "Não foi possível carregar o painel.");
       return false;
     } finally {
-      setCarregando(false);
+      emAndamento.current = false;
+      if (!silencioso) setCarregando(false);
     }
   }, []);
+
+  useEffect(() => {
+    if (!painel || !codigo || !automatico) return;
+    const id = window.setInterval(() => {
+      if (document.visibilityState === "hidden") return;
+      void carregar(codigo, true);
+    }, INTERVALO_PAINEL_MS);
+    return () => window.clearInterval(id);
+  }, [painel, codigo, automatico, carregar]);
+
+  // Ao voltar para a aba, atualiza na hora em vez de esperar o próximo ciclo.
+  useEffect(() => {
+    if (!painel || !codigo || !automatico) return;
+    function aoFicarVisivel() {
+      if (document.visibilityState === "visible") void carregar(codigo, true);
+    }
+    document.addEventListener("visibilitychange", aoFicarVisivel);
+    return () => document.removeEventListener("visibilitychange", aoFicarVisivel);
+  }, [painel, codigo, automatico, carregar]);
 
   useEffect(() => {
     const salvo = carregarCodigoProfessor();
@@ -98,6 +136,7 @@ export function ProfessorOnline() {
     salvarCodigoProfessor("");
     setCodigo("");
     setPainel(null);
+    setFalhaSync("");
     setMensagem("Você saiu do painel da turma.");
   }
 
@@ -107,6 +146,7 @@ export function ProfessorOnline() {
       salvarCodigoProfessor("");
       setCodigo("");
       setPainel(null);
+      setFalhaSync("");
       setConfirmandoEncerrar(false);
       setMensagem("Turma encerrada e dados apagados.");
     } catch (falha) {
@@ -131,9 +171,9 @@ export function ProfessorOnline() {
           <span className="pill">{painel ? `turma ${codigo}` : "sem turma aberta"}</span>
         </div>
         <p>
-          Crie uma turma para receber o progresso dos estudantes em tempo real, sem trocar arquivos.
-          O estudante entra com o código de 6 caracteres e um apelido; o professor usa o PIN de 6
-          dígitos.
+          Crie uma turma para receber o progresso dos estudantes, sem trocar arquivos. O estudante
+          entra com o código de 6 caracteres e um apelido; o professor usa o PIN de 6 dígitos. Com o
+          painel aberto, os dados se atualizam sozinhos a cada 5 segundos.
         </p>
 
         {!painel && (
@@ -223,6 +263,14 @@ export function ProfessorOnline() {
             <button type="button" className="btn" onClick={() => void carregar(codigo)} disabled={carregando}>
               {carregando ? "Atualizando..." : "Atualizar painel"}
             </button>
+            <button
+              type="button"
+              className="btn"
+              aria-pressed={automatico}
+              onClick={() => setAutomatico((ligado) => !ligado)}
+            >
+              {automatico ? "Pausar atualização automática" : "Retomar atualização automática"}
+            </button>
             <button type="button" className="btn" onClick={() => void baixarCsv()}>
               Baixar CSV
             </button>
@@ -245,6 +293,14 @@ export function ProfessorOnline() {
               </button>
             )}
           </div>
+
+          <p className={falhaSync ? "alerta alerta--erro" : "muted"} role="status" aria-live="polite">
+            {falhaSync
+              ? `Sem conexão com o servidor (${falhaSync}). Mostrando o último painel e tentando de novo.`
+              : automatico
+                ? "Atualização automática ligada: a cada 5 segundos, e ao voltar para esta aba."
+                : "Atualização automática pausada. Use “Atualizar painel” quando quiser."}
+          </p>
 
           <div className="professor__numeros">
             <section className="card numero">

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "@testing-library/jest-dom/vitest";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../src/ui/App";
@@ -198,5 +198,156 @@ describe("painel online do professor", () => {
 
     await waitFor(() => expect(encerrada).toBe(true));
     expect(await screen.findByText("Turma encerrada e dados apagados.")).toBeInTheDocument();
+  });
+});
+
+describe("atualização automática do painel", () => {
+  const BIA = {
+    apelido: "Bia",
+    turma: "K7M2QX",
+    acertos: 2,
+    totalPrevisao: 3,
+    previsaoConcluida: false,
+    tentativasPrevisao: 2,
+    bugsResolvidos: 1,
+    dicas: 2,
+    concluidas: 2,
+    ultimaAtividade: new Date().toISOString(),
+  };
+
+  function comDoisAlunos() {
+    return { ...PAINEL, alunos: 2, linhas: [...PAINEL.linhas, BIA] };
+  }
+
+  function pedidosPainel(): number {
+    return chamadas.filter((chamada) => chamada.url === "/api/turmas/K7M2QX/painel").length;
+  }
+
+  // Captura o ciclo do painel (setInterval) para disparar a atualização sem esperar relógio real.
+  let ciclo: (() => void) | null = null;
+  let registros = 0;
+  let limpezas = 0;
+
+  beforeEach(() => {
+    ciclo = null;
+    registros = 0;
+    limpezas = 0;
+    vi.spyOn(window, "setInterval").mockImplementation(((fn: () => void, ms?: number) => {
+      // Ignora intervalos de outros componentes (ex.: intervalo do player).
+      if (ms !== 5000) return 1000 + registros;
+      ciclo = fn;
+      registros += 1;
+      return registros;
+    }) as unknown as typeof window.setInterval);
+    vi.spyOn(window, "clearInterval").mockImplementation((() => {
+      limpezas += 1;
+    }) as unknown as typeof window.clearInterval);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  async function dispararCiclo() {
+    await act(async () => {
+      ciclo?.();
+      await Promise.resolve();
+    });
+  }
+
+  async function abrirPainelProfessor() {
+    sessionStorage.setItem("algoforge:professor:v1", "K7M2QX");
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "Professor" }));
+    await screen.findByRole("rowheader", { name: "Ana" });
+  }
+
+  it("atualiza o painel sozinho e mostra quem entrou depois", async () => {
+    let respostas = 0;
+    manipulador = (url) => {
+      if (url === "/api/turmas/K7M2QX/painel") {
+        respostas += 1;
+        return json(respostas === 1 ? PAINEL : comDoisAlunos());
+      }
+      return json({}, 404);
+    };
+
+    await abrirPainelProfessor();
+    expect(registros).toBe(1);
+    expect(
+      screen.getByText("Atualização automática ligada: a cada 5 segundos, e ao voltar para esta aba."),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("rowheader", { name: "Bia" })).not.toBeInTheDocument();
+
+    await dispararCiclo();
+
+    expect(await screen.findByRole("rowheader", { name: "Bia" })).toBeInTheDocument();
+    expect(pedidosPainel()).toBe(2);
+  });
+
+  it("pausa e retoma a atualização automática", async () => {
+    let respostas = 0;
+    manipulador = (url) => {
+      if (url === "/api/turmas/K7M2QX/painel") {
+        respostas += 1;
+        return json(respostas === 1 ? PAINEL : comDoisAlunos());
+      }
+      return json({}, 404);
+    };
+
+    await abrirPainelProfessor();
+    const pausar = screen.getByRole("button", { name: "Pausar atualização automática" });
+    expect(pausar).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(pausar);
+
+    expect(limpezas).toBeGreaterThan(0);
+    expect(
+      screen.getByText("Atualização automática pausada. Use “Atualizar painel” quando quiser."),
+    ).toBeInTheDocument();
+    expect(pedidosPainel()).toBe(1);
+
+    const registrosAntes = registros;
+    fireEvent.click(screen.getByRole("button", { name: "Retomar atualização automática" }));
+    expect(registros).toBe(registrosAntes + 1);
+    await dispararCiclo();
+    expect(await screen.findByRole("rowheader", { name: "Bia" })).toBeInTheDocument();
+  });
+
+  it("mantém o último painel quando o servidor falha e avisa sem apagar a tabela", async () => {
+    let respostas = 0;
+    manipulador = (url) => {
+      if (url === "/api/turmas/K7M2QX/painel") {
+        respostas += 1;
+        return respostas === 1 ? json(PAINEL) : json({ erro: "Serviço fora do ar." }, 503);
+      }
+      return json({}, 404);
+    };
+
+    await abrirPainelProfessor();
+    await dispararCiclo();
+
+    expect(screen.getByRole("rowheader", { name: "Ana" })).toBeInTheDocument();
+    expect(screen.getByText(/Sem conexão com o servidor \(Serviço fora do ar\.\)/)).toBeInTheDocument();
+    expect(screen.getByText(/tentando de novo/)).toBeInTheDocument();
+  });
+
+  it("pede para entrar de novo quando a sessão expira", async () => {
+    let respostas = 0;
+    manipulador = (url) => {
+      if (url === "/api/turmas/K7M2QX/painel") {
+        respostas += 1;
+        return respostas === 1 ? json(PAINEL) : json({ erro: "Entre com o PIN." }, 401);
+      }
+      return json({}, 404);
+    };
+
+    await abrirPainelProfessor();
+    await dispararCiclo();
+
+    expect(
+      await screen.findByText("A sessão expirou. Entre de novo com o código da turma e o PIN."),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("rowheader", { name: "Ana" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Criar turma" })).toBeInTheDocument();
   });
 });

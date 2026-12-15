@@ -114,6 +114,19 @@ describe("API de turmas", () => {
     expect(JSON.parse(meta)).toMatchObject({ codigo: turma.codigo, versao: 1 });
   });
 
+  it("abre a sessão do professor ao criar a turma, sem precisar digitar o PIN", async () => {
+    const res = await chamar("POST", "/api/turmas");
+    expect(res.statusCode).toBe(201);
+    const turma = jsonDa(res) as { codigo: string };
+    const cookie = cookieDa(res);
+    expect(cookie.startsWith("algoforge_sessao=")).toBe(true);
+    expect(res.cabecalhos["set-cookie"]).toContain(`Path=/api/turmas/${turma.codigo}`);
+
+    const painel = await chamar("GET", `/api/turmas/${turma.codigo}/painel`, { headers: { cookie } });
+    expect(painel.statusCode).toBe(200);
+    expect(jsonDa(painel)).toMatchObject({ turma: turma.codigo, alunos: 0 });
+  });
+
   it("entra com código e apelido e devolve token pseudônimo", async () => {
     const turma = await criarTurma();
     const estudante = await entrar(turma.codigo, "Ana");

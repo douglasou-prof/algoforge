@@ -22,7 +22,7 @@ import {
   gravarProgresso,
   painelDaTurma,
 } from "./turmas.js";
-import { lerSessaoProfessor, normalizarCodigo, permitir } from "./seguranca.js";
+import { criarSessaoProfessor, lerSessaoProfessor, normalizarCodigo, permitir } from "./seguranca.js";
 import type { RequisicaoApi, RespostaApi } from "./tipos.js";
 
 const CODIGO_ROTA = /^[A-Z0-9]{6}$/;
@@ -83,6 +83,9 @@ async function rotaCriarTurma(req: RequisicaoApi, res: RespostaApi): Promise<voi
     throw new ErroApi(429, "Muitas turmas criadas deste acesso. Tente daqui a pouco.");
   }
   const turma = await criarTurma();
+  // Quem acabou de criar a turma já abre o painel, sem digitar o PIN de novo.
+  const sessao = criarSessaoProfessor(turma.codigo);
+  res.setHeader("Set-Cookie", cookieSessao(sessao, turma.codigo, requisicaoSegura(req)));
   json(res, 201, turma);
 }
 

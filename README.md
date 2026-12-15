@@ -17,7 +17,7 @@ O parecer e a especificação estão concluídos. O MVP está em construção:
 | F2 | Interface do desafio com tabela de predição e passo a passo | protótipo funcional |
 | F3 | Modo caça aos bugs | protótipo funcional com 4 defeitos |
 | F4 | Persistência local, ficha do estudante e painel do professor | protótipo funcional (modo local, por fichas JSON) |
-| F4.1 | Modo turma online com código e PIN | protótipo funcional (API em funções da Vercel + Blob privado) |
+| F4.1 | Modo turma online com código e PIN, com painel que se atualiza sozinho | protótipo funcional em produção (API em funções da Vercel + Blob privado) |
 | F5 | Acessibilidade, SCORM e publicação | publicado em produção (Vercel); acessibilidade e SCORM pendentes |
 
 ## Como rodar
@@ -26,7 +26,7 @@ O parecer e a especificação estão concluídos. O MVP está em construção:
 cd apps/web
 pnpm install
 pnpm dev        # http://localhost:5173
-pnpm test       # 79 testes
+pnpm test       # 84 testes
 pnpm build
 ```
 
@@ -90,13 +90,13 @@ schema-desafio.json
 
 ## Limites da versão atual
 
-O progresso também fica salvo no navegador, como cópia de segurança. O modo turma online usa funções da Vercel e um armazenamento Blob privado: o professor cria a turma, o estudante entra com código e apelido e o painel é atualizado ao clicar em "Atualizar painel". O painel offline por fichas JSON continua disponível para quando não houver turma ou internet.
+O progresso também fica salvo no navegador, como cópia de segurança. O modo turma online usa funções da Vercel e um armazenamento Blob privado: o professor cria a turma, o estudante entra com código e apelido e o painel se atualiza sozinho a cada 5 segundos (e ao voltar para a aba), com botão para pausar e retomada automática quando a conexão cai. Quem cria a turma já entra no painel com sessão aberta, sem digitar o PIN de novo. O painel offline por fichas JSON continua disponível para quando não houver turma ou internet.
 
 O PIN do professor é guardado como hash (scrypt), a sessão usa cookie `httpOnly` assinado com validade de 2 horas e o estudante recebe um token pseudônimo; o servidor guarda apenas o hash desse token. O limite de tentativas de PIN e de criação de turmas funciona em memória, por instância. A ficha e a turma não coletam nome completo, e-mail nem identificador de dispositivo.
 
 ## Próximos passos
 
-1. Atualização automática do painel (SSE ou polling) e limite de tentativas com armazenamento compartilhado entre instâncias.
+1. Limite de tentativas com armazenamento compartilhado entre instâncias e fila offline com idempotência no envio do progresso.
 2. Editor com destaque de sintaxe e montagem por blocos.
 3. Mais desafios de predição e de bugs, com a meta de 20 traces dourados.
 4. Acessibilidade AA e pacote SCORM.
