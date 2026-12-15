@@ -1573,3 +1573,55 @@ nav[aria-label="Seções"] {
   min-width: 26px;
   padding: 3px 6px;
 }
+
+/* Fluxograma */
+.fluxo {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.fluxo figcaption {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.fluxo__rolagem {
+  overflow-x: auto;
+  border: 1px solid #dfe6f7;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.fluxo__svg text {
+  font-family: var(--mono);
+  font-size: 12px;
+  fill: #14213d;
+}
+
+.fluxo__svg .fluxo__rotulo {
+  font-family: inherit;
+  font-size: 11px;
+  fill: #3d4b6b;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.fluxo__svg .fluxo__detalhe {
+  font-size: 10px;
+  fill: #5b6b8c;
+}
+
+.fluxo__vazio {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.fluxo__svg .fluxo__aba {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  fill: #92400e;
+}

@@ -18,6 +18,7 @@ import {
 } from "../lib/blocos";
 import { destacar } from "../lib/highlight";
 import { TrechosDestacados } from "./EditorCodigo";
+import { FluxogramaBlocos } from "./Fluxograma";
 
 const CHAVE = "algoforge:blocos:v1";
 const TIPOS: TipoBloco[] = ["ler", "escrever", "atribuir", "se", "enquanto", "para"];
@@ -390,6 +391,8 @@ export function MontadorBlocos({ onUsar }: MontadorBlocosProps) {
           </div>
 
           <ListaBlocos itens={estado.arvore} ctx={ctx} />
+
+          <FluxogramaBlocos blocos={estado.arvore} />
 
           <div className="montador__codigo">
             <span className="montador__nome">Código gerado</span>
