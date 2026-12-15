@@ -22,7 +22,8 @@ import {
   gravarProgresso,
   painelDaTurma,
 } from "./turmas.js";
-import { criarSessaoProfessor, lerSessaoProfessor, normalizarCodigo, permitir } from "./seguranca.js";
+import { limiteCompartilhado } from "./limite.js";
+import { criarSessaoProfessor, lerSessaoProfessor, normalizarCodigo } from "./seguranca.js";
 import type { RequisicaoApi, RespostaApi } from "./tipos.js";
 
 const CODIGO_ROTA = /^[A-Z0-9]{6}$/;
@@ -73,13 +74,15 @@ async function rotaStatus(res: RespostaApi): Promise<void> {
   json(res, 200, {
     modo: modoTurmaDisponivel() ? "online" : "indisponivel",
     versao: 1,
+    // Só o tipo de armazenamento, sem credenciais; ajuda a conferir a configuração.
+    armazenamento: process.env.BLOB_READ_WRITE_TOKEN ? "blob" : "arquivo",
   });
 }
 
 async function rotaCriarTurma(req: RequisicaoApi, res: RespostaApi): Promise<void> {
   if (metodo(req) !== "POST") return naoPermitido(res, ["POST"]);
   exigirOrigem(req);
-  if (!permitir(`criar:${ipDaRequisicao(req)}`, 10, 60 * 60 * 1000)) {
+  if (!(await limiteCompartilhado(`criar:${ipDaRequisicao(req)}`, 10, 60 * 60 * 1000))) {
     throw new ErroApi(429, "Muitas turmas criadas deste acesso. Tente daqui a pouco.");
   }
   const turma = await criarTurma();
@@ -92,7 +95,7 @@ async function rotaCriarTurma(req: RequisicaoApi, res: RespostaApi): Promise<voi
 async function rotaEntrar(req: RequisicaoApi, res: RespostaApi, codigo: string): Promise<void> {
   if (metodo(req) !== "POST") return naoPermitido(res, ["POST"]);
   exigirOrigem(req);
-  if (!permitir(`entrar:${ipDaRequisicao(req)}:${codigo}`, 30, 10 * 60 * 1000)) {
+  if (!(await limiteCompartilhado(`entrar:${ipDaRequisicao(req)}:${codigo}`, 30, 10 * 60 * 1000))) {
     throw new ErroApi(429, "Muitas tentativas de entrada. Aguarde alguns minutos.");
   }
   const dados = await corpo(req);
@@ -108,7 +111,7 @@ async function rotaSessao(req: RequisicaoApi, res: RespostaApi, codigo: string):
   }
   if (metodo(req) !== "POST") return naoPermitido(res, ["POST", "DELETE"]);
   exigirOrigem(req);
-  if (!permitir(`login:${ipDaRequisicao(req)}:${codigo}`, 8, 10 * 60 * 1000)) {
+  if (!(await limiteCompartilhado(`login:${ipDaRequisicao(req)}:${codigo}`, 8, 10 * 60 * 1000))) {
     throw new ErroApi(429, "Muitas tentativas de PIN. Aguarde alguns minutos.");
   }
   const dados = await corpo(req);

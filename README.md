@@ -26,7 +26,7 @@ O parecer e a especificação estão concluídos. O MVP está em construção:
 cd apps/web
 pnpm install
 pnpm dev        # http://localhost:5173
-pnpm test       # 89 testes
+pnpm test       # 96 testes
 pnpm build
 ```
 
@@ -39,6 +39,8 @@ pnpm run:alg examples/soma.alg n=5
 ## Modo turma em produção
 
 Em produção, o modo turma só liga quando existem duas variáveis de ambiente no projeto da Vercel: `BLOB_READ_WRITE_TOKEN`, criada automaticamente ao conectar um Blob store privado (`algoforge-turmas`, região gru1), e `ALGOFORGE_SECRET`, uma string aleatória que assina a sessão do professor. Sem elas, `GET /api/status` responde `{"modo":"indisponivel"}` e a interface mostra o modo offline por fichas JSON.
+
+Os contadores ficam em `algoforge/limites/` com nome em HMAC (não guardam IP nem código em claro). Arquivos de contadores já expirados podem ser apagados com `BLOB_READ_WRITE_TOKEN=... pnpm limpar:limites` (apaga o que tem mais de 2 horas).
 
 As funções da API são módulos ES (o pacote usa `"type": "module"`), então os imports relativos em `apps/web/api` precisam da extensão `.js`, mesmo que o arquivo-fonte seja `.ts`. O `GET /api/ping` é uma função mínima, sem imports, para conferir se o runtime da Vercel está respondendo.
 
@@ -92,14 +94,14 @@ schema-desafio.json
 
 O progresso também fica salvo no navegador, como cópia de segurança. O modo turma online usa funções da Vercel e um armazenamento Blob privado: o professor cria a turma, o estudante entra com código e apelido e o painel se atualiza sozinho a cada 5 segundos (e ao voltar para a aba), com botão para pausar e retomada automática quando a conexão cai. Quem cria a turma já entra no painel com sessão aberta, sem digitar o PIN de novo. O estudante tem uma fila offline: cada mudança de progresso recebe um número de versão, fica guardada no navegador até o servidor confirmar, é reenviada sozinha quando a internet volta e o servidor ignora reenvios e versões atrasadas. O painel offline por fichas JSON continua disponível para quando não houver turma ou internet.
 
-O PIN do professor é guardado como hash (scrypt), a sessão usa cookie `httpOnly` assinado com validade de 2 horas e o estudante recebe um token pseudônimo; o servidor guarda apenas o hash desse token. O limite de tentativas de PIN e de criação de turmas funciona em memória, por instância. A ficha e a turma não coletam nome completo, e-mail nem identificador de dispositivo.
+O PIN do professor é guardado como hash (scrypt), a sessão usa cookie `httpOnly` assinado com validade de 2 horas e o estudante recebe um token pseudônimo; o servidor guarda apenas o hash desse token. O limite de tentativas de PIN (8 por 10 minutos), de entrada na turma (30 por 10 minutos) e de criação de turmas (10 por hora) fica num contador no Blob privado, então vale igual em todas as instâncias da Vercel; leitura e gravação usam a versão (ETag) do arquivo, com nova tentativa quando outra instância gravou primeiro. Se o armazenamento falhar, o limite volta a valer só em memória, sem bloquear quem está usando. A ficha e a turma não coletam nome completo, e-mail nem identificador de dispositivo.
 
 ## Próximos passos
 
-1. Limite de tentativas de PIN e de criação de turmas com armazenamento compartilhado entre instâncias.
-2. Editor com destaque de sintaxe e montagem por blocos.
-3. Mais desafios de predição e de bugs, com a meta de 20 traces dourados.
-4. Acessibilidade AA e pacote SCORM.
+1. Editor com destaque de sintaxe e montagem por blocos.
+2. Mais desafios de predição e de bugs, com a meta de 20 traces dourados.
+3. Acessibilidade AA e pacote SCORM.
+4. Atualização em tempo real do painel por conexão contínua (SSE), no lugar da consulta a cada 5 segundos.
 
 ## Licença
 

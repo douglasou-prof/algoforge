@@ -18,7 +18,8 @@
     "capturar": "node scripts/capturar.mjs",
     "capturar:bugs": "node scripts/capturar-bugs.mjs",
     "capturar:progresso": "node scripts/capturar-progresso.mjs",
-    "capturar:turma": "node scripts/capturar-turma.mjs"
+    "capturar:turma": "node scripts/capturar-turma.mjs",
+    "limpar:limites": "node scripts/limpar-limites.mjs"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^8.0.0",

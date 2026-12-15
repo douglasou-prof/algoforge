@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { armazenamentoArquivo, definirArmazenamento } from "../api/_lib/armazenamento";
 import { tratarApi } from "../api/_lib/roteador";
+import { ArquivoLimites, definirRepositorioLimites } from "../api/_lib/limite";
 import { limparLimites } from "../api/_lib/seguranca";
 import type { RequisicaoApi, RespostaApi } from "../api/_lib/tipos";
 import { progressoInicial } from "../src/lib/progresso";
@@ -69,11 +70,13 @@ beforeEach(async () => {
   delete process.env.VERCEL;
   pasta = await mkdtemp(join(tmpdir(), "algoforge-api-"));
   definirArmazenamento(armazenamentoArquivo(pasta));
+  definirRepositorioLimites(new ArquivoLimites(join(pasta, "limites")));
   limparLimites();
 });
 
 afterEach(async () => {
   definirArmazenamento(null);
+  definirRepositorioLimites(null);
   await rm(pasta, { recursive: true, force: true });
 });
 
@@ -202,6 +205,28 @@ describe("API de turmas", () => {
     for (let i = 0; i < 7; i += 1) await login(turma.codigo, "999999");
     const bloqueado = await login(turma.codigo, "999999");
     expect(bloqueado.statusCode).toBe(429);
+  });
+
+  it("mantém o bloqueio de PIN mesmo com a memória zerada (vale entre instâncias)", async () => {
+    const turma = await criarTurma();
+    for (let i = 0; i < 8; i += 1) await login(turma.codigo, "999999");
+
+    // Simula outra instância da Vercel: memória vazia, armazenamento compartilhado mantido.
+    limparLimites();
+    const bloqueado = await login(turma.codigo, "999999");
+    expect(bloqueado.statusCode).toBe(429);
+
+    // Outra turma e outro acesso continuam livres.
+    const outra = await criarTurma();
+    expect((await login(outra.codigo, outra.pin)).statusCode).toBe(200);
+  });
+
+  it("conta tentativas simultâneas sem perder nenhuma", async () => {
+    const turma = await criarTurma();
+    const respostas = await Promise.all(Array.from({ length: 12 }, () => login(turma.codigo, "999999")));
+    const codigos = respostas.map((res) => res.statusCode).sort();
+    expect(codigos.filter((codigo) => codigo === 401).length).toBe(8);
+    expect(codigos.filter((codigo) => codigo === 429).length).toBe(4);
   });
 
   it("exporta CSV com ponto e vírgula e sem dados pessoais", async () => {
