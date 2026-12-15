@@ -1109,6 +1109,128 @@ nav[aria-label="Seções"] {
   white-space: nowrap;
 }
 
+
+.divisor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0;
+  color: var(--tinta-suave);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.divisor::before,
+.divisor::after {
+  content: "";
+  height: 1px;
+  background: var(--borda);
+  flex: 1;
+}
+
+.turma__form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  align-items: end;
+  margin-top: 12px;
+}
+
+.turma__form label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.turma__form input {
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  font: inherit;
+  background: #fff;
+}
+
+.turma__dados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin: 14px 0;
+}
+
+.turma__dados div {
+  display: grid;
+  gap: 2px;
+}
+
+.turma__dados dt {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tinta-suave);
+}
+
+.turma__dados dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.codigo-turma {
+  font-family: var(--mono);
+  letter-spacing: 0.12em;
+}
+
+.turma__credenciais {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: end;
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px dashed var(--borda);
+  border-radius: 12px;
+  background: var(--fundo);
+}
+
+.turma__credenciais div {
+  display: grid;
+  gap: 2px;
+}
+
+.turma__credenciais span {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tinta-suave);
+}
+
+.turma__credenciais strong {
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  letter-spacing: 0.12em;
+}
+
+.professor__online {
+  display: grid;
+  gap: 16px;
+}
+
+.professor__online > * {
+  min-width: 0;
+}
+
+.professor__online-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+  margin-top: 12px;
+}
+
+.professor__online-grade h2 {
+  font-size: 1.05rem;
+  margin: 0 0 6px;
+}
+
 @media (max-width: 720px) {
   .topo {
     align-items: flex-start;

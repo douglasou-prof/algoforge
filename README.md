@@ -17,6 +17,7 @@ O parecer e a especificação estão concluídos. O MVP está em construção:
 | F2 | Interface do desafio com tabela de predição e passo a passo | protótipo funcional |
 | F3 | Modo caça aos bugs | protótipo funcional com 4 defeitos |
 | F4 | Persistência local, ficha do estudante e painel do professor | protótipo funcional (modo local, por fichas JSON) |
+| F4.1 | Modo turma online com código e PIN | protótipo funcional (API em funções da Vercel + Blob privado) |
 | F5 | Acessibilidade, SCORM e publicação | publicação concluída; acessibilidade e SCORM pendentes |
 
 ## Como rodar
@@ -25,7 +26,7 @@ O parecer e a especificação estão concluídos. O MVP está em construção:
 cd apps/web
 pnpm install
 pnpm dev        # http://localhost:5173
-pnpm test       # 62 testes
+pnpm test       # 79 testes
 pnpm build
 ```
 
@@ -46,6 +47,7 @@ pnpm run:alg examples/soma.alg n=5
 - Progresso salvo no próprio navegador: rascunho e dicas do desafio, diagnósticos e correções do caça aos bugs, execuções do laboratório, com restauração ao recarregar e sincronização entre abas.
 - Tela "Meu progresso" com barra de atividades, identificação por apelido e código de turma, exportação da ficha em JSON e limpeza em duas etapas.
 - Painel do professor sem servidor: importação de várias fichas JSON, fichas de demonstração, filtro por turma, indicadores da turma, taxa de resolução por bug, tabela de estudantes e exportação em CSV.
+- Modo turma online: o professor cria uma turma e recebe código de 6 caracteres e PIN de 6 dígitos; o estudante entra só com código e apelido e o progresso sobe sozinho; o painel mostra a turma em tempo real, com CSV e encerramento da turma em duas etapas.
 
 ![Desafio com as previsões conferidas](capturas/desafio-conferido.png)
 
@@ -54,6 +56,8 @@ pnpm run:alg examples/soma.alg n=5
 ![Tela Meu progresso com a ficha do estudante](capturas/progresso-painel.png)
 
 ![Painel do professor com as fichas importadas](capturas/professor-importado.png)
+
+![Painel online da turma](capturas/professor-online.png)
 
 ## Documentação
 
@@ -80,11 +84,13 @@ schema-desafio.json
 
 ## Limites da versão atual
 
-O progresso e as fichas ficam no armazenamento local do navegador. O painel do professor funciona por importação manual dos arquivos JSON: não há login, banco de dados nem sincronização automática entre dispositivos. A ficha não coleta nome completo, e-mail nem identificador de dispositivo.
+O progresso também fica salvo no navegador, como cópia de segurança. O modo turma online usa funções da Vercel e um armazenamento Blob privado: o professor cria a turma, o estudante entra com código e apelido e o painel é atualizado ao clicar em "Atualizar painel". O painel offline por fichas JSON continua disponível para quando não houver turma ou internet.
+
+O PIN do professor é guardado como hash (scrypt), a sessão usa cookie `httpOnly` assinado com validade de 2 horas e o estudante recebe um token pseudônimo; o servidor guarda apenas o hash desse token. O limite de tentativas de PIN e de criação de turmas funciona em memória, por instância. A ficha e a turma não coletam nome completo, e-mail nem identificador de dispositivo.
 
 ## Próximos passos
 
-1. API e banco para turmas com código e PIN, substituindo a troca manual de fichas e permitindo o painel em tempo real.
+1. Atualização automática do painel (SSE ou polling) e limite de tentativas com armazenamento compartilhado entre instâncias.
 2. Editor com destaque de sintaxe e montagem por blocos.
 3. Mais desafios de predição e de bugs, com a meta de 20 traces dourados.
 4. Acessibilidade AA e pacote SCORM.

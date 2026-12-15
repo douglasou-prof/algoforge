@@ -8,11 +8,15 @@ import { ABAS, type Aba } from "./navegacao";
 import { Professor } from "./Professor";
 import { Progresso } from "./Progresso";
 import { ProgressoProvider, useProgresso } from "./progresso-contexto";
+import { Turma } from "./Turma";
+import { TurmaProvider } from "./turma-contexto";
 
 export function App() {
   return (
     <ProgressoProvider>
-      <Aplicativo />
+      <TurmaProvider>
+        <Aplicativo />
+      </TurmaProvider>
     </ProgressoProvider>
   );
 }
@@ -62,13 +66,14 @@ function Aplicativo() {
         {aba === "bugs" && <Cacador />}
         {aba === "laboratorio" && <Lab />}
         {aba === "progresso" && <Progresso onIrPara={setAba} />}
+        {aba === "turma" && <Turma />}
         {aba === "professor" && <Professor />}
       </main>
 
       <footer className="rodape">
         <p>
-          AlgoForge · MVP · conteúdo CC BY-NC-SA 4.0 · o progresso fica neste navegador e pode ser
-          exportado como ficha para o painel do professor.
+          AlgoForge · MVP · conteúdo CC BY-NC-SA 4.0 · o progresso fica neste navegador e pode
+          seguir para a turma online ou para uma ficha JSON.
         </p>
       </footer>
     </div>

@@ -11,6 +11,7 @@ import {
   type Ficha,
 } from "../lib/progresso";
 import { baixarArquivo } from "./arquivo";
+import { ProfessorOnline } from "./ProfessorOnline";
 
 const BUGS_RESUMO = BUGS.map((bug) => ({ id: bug.id, titulo: bug.titulo }));
 
@@ -97,18 +98,24 @@ export function Professor() {
 
   return (
     <div className="tela-professor">
+      <ProfessorOnline />
+
+      <div className="divisor" role="presentation">
+        <span>Modo offline · fichas JSON</span>
+      </div>
+
       <section className="card">
         <div className="card__top">
           <div>
-            <p className="sobrelinha">Painel do professor · modo local</p>
-            <h1>Acompanhe a turma pelas fichas</h1>
+            <p className="sobrelinha">Painel do professor · modo offline</p>
+            <h2>Acompanhe a turma pelas fichas</h2>
           </div>
           <span className="pill">sem servidor</span>
         </div>
         <p>
-          Nesta versão, o painel lê as fichas JSON exportadas pelos estudantes na tela “Meu
-          progresso”. Não há nome completo, e-mail nem identificador de dispositivo. A
-          sincronização automática por código de turma entra com a API e o banco na próxima fase.
+          Sem turma online, o painel lê as fichas JSON exportadas pelos estudantes na tela “Meu
+          progresso”. Não há nome completo, e-mail nem identificador de dispositivo. Use este modo
+          quando a turma ainda não tiver código ou quando a internet faltar.
         </p>
         <div className="professor__controles">
           <div>

@@ -17,7 +17,8 @@
     "run:alg": "tsx scripts/run.ts",
     "capturar": "node scripts/capturar.mjs",
     "capturar:bugs": "node scripts/capturar-bugs.mjs",
-    "capturar:progresso": "node scripts/capturar-progresso.mjs"
+    "capturar:progresso": "node scripts/capturar-progresso.mjs",
+    "capturar:turma": "node scripts/capturar-turma.mjs"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^8.0.0",
@@ -35,6 +36,7 @@
     "vitest": "^2.1.0"
   },
   "dependencies": {
+    "@vercel/blob": "^2.9.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   }
