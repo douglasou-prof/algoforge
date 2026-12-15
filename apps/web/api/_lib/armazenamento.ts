@@ -1,6 +1,6 @@
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { MetaTurma, RegistroEstudante } from "./tipos";
+import type { MetaTurma, RegistroEstudante } from "./tipos.js";
 
 export interface ArmazenamentoTurmas {
   /** Nome do mecanismo, usado em mensagens de erro e no diagnóstico. */

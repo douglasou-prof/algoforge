@@ -1,4 +1,4 @@
-import type { Progresso } from "../../src/lib/progresso";
+import type { Progresso } from "../../src/lib/progresso.js";
 
 export interface RequisicaoApi {
   method?: string;

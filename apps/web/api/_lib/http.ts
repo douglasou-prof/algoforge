@@ -1,5 +1,5 @@
-import { NOME_COOKIE } from "./seguranca";
-import type { RequisicaoApi, RespostaApi } from "./tipos";
+import { NOME_COOKIE } from "./seguranca.js";
+import type { RequisicaoApi, RespostaApi } from "./tipos.js";
 
 const LIMITE_CORPO = 128 * 1024;
 

@@ -1,11 +1,11 @@
-import { BUGS } from "../../src/content/bugs";
+import { BUGS } from "../../src/content/bugs.js";
 import {
   agregarTurma,
   gerarFicha,
   normalizarProgresso,
   type Ficha,
-} from "../../src/lib/progresso";
-import { obterArmazenamento } from "./armazenamento";
+} from "../../src/lib/progresso.js";
+import { obterArmazenamento } from "./armazenamento.js";
 import {
   conferirPin,
   criarSessaoProfessor,
@@ -14,13 +14,13 @@ import {
   gerarTokenEstudante,
   hashPin,
   idDoToken,
-} from "./seguranca";
+} from "./seguranca.js";
 import type {
   EstudanteConectado,
   MetaTurma,
   RegistroEstudante,
   TurmaCriada,
-} from "./tipos";
+} from "./tipos.js";
 
 export class ErroApi extends Error {
   constructor(

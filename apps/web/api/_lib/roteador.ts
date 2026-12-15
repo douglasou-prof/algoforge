@@ -1,5 +1,5 @@
-import { gerarCsv } from "../../src/lib/progresso";
-import { modoTurmaDisponivel } from "./armazenamento";
+import { gerarCsv } from "../../src/lib/progresso.js";
+import { modoTurmaDisponivel } from "./armazenamento.js";
 import {
   cabecalho,
   caminhoDaRequisicao,
@@ -12,7 +12,7 @@ import {
   origemConfere,
   requisicaoSegura,
   texto,
-} from "./http";
+} from "./http.js";
 import {
   autenticarProfessor,
   criarTurma,
@@ -21,9 +21,9 @@ import {
   excluirTurma,
   gravarProgresso,
   painelDaTurma,
-} from "./turmas";
-import { lerSessaoProfessor, normalizarCodigo, permitir } from "./seguranca";
-import type { RequisicaoApi, RespostaApi } from "./tipos";
+} from "./turmas.js";
+import { lerSessaoProfessor, normalizarCodigo, permitir } from "./seguranca.js";
+import type { RequisicaoApi, RespostaApi } from "./tipos.js";
 
 const CODIGO_ROTA = /^[A-Z0-9]{6}$/;
 
