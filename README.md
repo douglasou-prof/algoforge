@@ -4,7 +4,23 @@ Fábrica de lógica e depuração: um objeto virtual de aprendizagem para o 1º 
 
 **Site publicado:** https://ova-41-algoforge.vercel.app
 
-**Repositório:** https://github.com/douglasou-prof/algoforge
+**Repositório:** https://github.com/douglasou-prof/ova-41-algoforge
+
+## Sobre o OVA
+
+| | |
+|---|---|
+| Número | OVA 41 |
+| Título | AlgoForge — Fábrica de Lógica e Depuração |
+| Autoria | Douglas Barbosa Sousa, Docente EBTT |
+| Instituição | Instituto Federal do Paraná (IFPR), Campus Assis Chateaubriand |
+| Disciplina | Algoritmos e Lógica de Programação |
+| Categoria | Produção Didático-Tecnológica / Objeto Virtual de Aprendizagem (OVA) |
+| Ano | 2026 |
+| Licença do conteúdo | Creative Commons CC BY-NC-SA 4.0 |
+| Licença do código | MIT |
+
+O mesmo crédito aparece no próprio aplicativo, no rodapé ("Sobre o OVA") e no cabeçalho, como nos demais OVAs do portal.
 
 ## Estado do projeto
 
@@ -26,7 +42,7 @@ O parecer e a especificação estão concluídos. O MVP está em construção:
 cd apps/web
 pnpm install
 pnpm dev        # http://localhost:5173
-pnpm test       # 187 testes
+pnpm test       # 190 testes
 pnpm build
 ```
 

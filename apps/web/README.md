@@ -11,7 +11,7 @@ pnpm install
 pnpm dev         # servidor de desenvolvimento em http://localhost:5173
 pnpm build       # build de produção em dist/
 pnpm preview     # serve o build em http://localhost:4173
-pnpm test        # 96 testes: interpretador, conteúdo dos bugs, progresso, fichas, painel, API de turmas, traces dourados e interface
+pnpm test        # testes: interpretador, conteúdo dos bugs, progresso, fichas, painel, API de turmas, traces dourados e interface
 pnpm typecheck
 pnpm run:alg examples/soma.alg n=5
 pnpm capturar    # capturas de tela com o Chromium do sistema
@@ -22,7 +22,7 @@ pnpm capturar:turma      # capturas do modo turma (precisa do servidor local)
 
 ## Telas
 
-O desafio pede que o estudante preveja a saída de três casos antes de executar. Depois da conferência, cada linha do programa pode ser percorrida com o painel de memória, a condição do laço e a saída parcial. O modo caça aos bugs apresenta quatro programas defeituosos: o estudante executa, clica na linha suspeita, escolhe a causa e corrige no editor, com a correção validada por casos de teste. O laboratório permite editar qualquer programa, informar entradas e ver o mesmo passo a passo. As setas esquerda e direita navegam pelos passos, Home volta ao início e End vai ao fim. O progresso fica no `localStorage` do navegador: a tela "Meu progresso" mostra as atividades concluídas, guarda apelido e turma e exporta uma ficha JSON; o painel "Professor" importa essas fichas, filtra por turma, calcula indicadores e exporta CSV. Na aba "Turma", o estudante entra com o código de 6 caracteres e um apelido, e o progresso é enviado sozinho para o painel online do professor. A aba "Professor" cria a turma, mostra o PIN uma única vez, carrega o painel e permite baixar CSV ou encerrar a turma.
+O desafio pede que o estudante preveja a saída de três casos antes de executar. Depois da conferência, cada linha do programa pode ser percorrida com o painel de memória, a condição do laço e a saída parcial. O modo caça aos bugs apresenta quatro programas defeituosos: o estudante executa, clica na linha suspeita, escolhe a causa e corrige no editor, com a correção validada por casos de teste. O laboratório permite editar qualquer programa, informar entradas e ver o mesmo passo a passo. As setas esquerda e direita navegam pelos passos, Home volta ao início e End vai ao fim. O rodapé traz o bloco "Sobre o OVA" com a autoria (Douglas Barbosa Sousa, IFPR Campus Assis Chateaubriand) e o link do repositório. O progresso fica no `localStorage` do navegador: a tela "Meu progresso" mostra as atividades concluídas, guarda apelido e turma e exporta uma ficha JSON; o painel "Professor" importa essas fichas, filtra por turma, calcula indicadores e exporta CSV. Na aba "Turma", o estudante entra com o código de 6 caracteres e um apelido, e o progresso é enviado sozinho para o painel online do professor. A aba "Professor" cria a turma, mostra o PIN uma única vez, carrega o painel e permite baixar CSV ou encerrar a turma.
 
 ![Tela do desafio](../../capturas/desafio-conferido.png)
 

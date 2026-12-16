@@ -967,6 +967,22 @@ select {
   font-size: 0.82rem;
 }
 
+.sobre-ova {
+  border-top: 1px solid var(--borda);
+  padding-top: 12px;
+  margin-bottom: 6px;
+}
+
+.sobre-ova h2 {
+  font-size: 0.9rem;
+  color: inherit;
+  margin: 0 0 4px;
+}
+
+.sobre-ova p {
+  margin: 2px 0;
+}
+
 @media (max-width: 900px) {
   .duas-colunas,
   .player__grid {

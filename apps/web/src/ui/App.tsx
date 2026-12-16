@@ -10,6 +10,7 @@ import { Professor } from "./Professor";
 import { Progresso } from "./Progresso";
 import { ProgressoProvider, useProgresso } from "./progresso-contexto";
 import { Turma } from "./Turma";
+import { SobreOva } from "./SobreOva";
 import { TurmaProvider } from "./turma-contexto";
 
 export function App() {
@@ -39,7 +40,7 @@ function Aplicativo() {
           </span>
           <div>
             <strong>AlgoForge</strong>
-            <span>Fábrica de lógica e depuração</span>
+            <span>Fábrica de lógica e depuração · OVA 41 · IFPR Campus Assis Chateaubriand</span>
           </div>
         </div>
         <nav aria-label="Seções">
@@ -72,9 +73,10 @@ function Aplicativo() {
       </main>
 
       <footer className="rodape">
+        <SobreOva />
         <p>
-          AlgoForge · MVP · conteúdo CC BY-NC-SA 4.0 · o progresso fica neste navegador e pode
-          seguir para a turma online ou para uma ficha JSON.
+          O progresso fica neste navegador e pode seguir para a turma online ou para uma ficha
+          JSON.
         </p>
       </footer>
     </div>
