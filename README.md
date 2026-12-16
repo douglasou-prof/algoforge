@@ -2,9 +2,9 @@
 
 Fábrica de lógica e depuração: um objeto virtual de aprendizagem para o 1º ano dos cursos técnicos integrados em Informática. O estudante prevê o resultado de um algoritmo, executa o programa e acompanha, passo a passo, o valor de cada variável.
 
-**Site publicado:** https://algoforge-six.vercel.app
+**Site publicado:** https://ova-41-algoforge.vercel.app
 
-**Repositório:** https://github.com/douglasou-prof/algoforge (privado)
+**Repositório:** https://github.com/douglasou-prof/algoforge
 
 ## Estado do projeto
 
